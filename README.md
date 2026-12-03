@@ -1,4 +1,4 @@
-# ⚔️ BATALLA RPG - Juego educativo multiplayer local
+# ⚔️ Quiz Master - Juego educativo multiplayer local
 
 > **Juego educativo multiplayer local** para practicar **cualquier materia** mediante tests de opción múltiple: 1 pregunta, 1 respuesta correcta, 3 distractores y una explicación breve. Hasta **4 jugadores** en tiempo real. Funciona offline, instalable como app (PWA).
 
@@ -25,8 +25,8 @@
 
 ```bash
 # 1. Clona el repositorio
-git clone https://github.com/TU_USUARIO/batalla-rpg.git
-cd batalla-rpg
+git clone https://github.com/TU_USUARIO/quiz-master.git
+cd quiz-master
 
 # 2. Instala dependencias
 npm install
@@ -118,7 +118,7 @@ Los assets están en `imagenes/` (formato **WebP**) y se organizan por rol:
 **Principio: modularidad estricta.** Cada función, hook o componente vive en su propio archivo, con un solo responsable. Un archivo = una idea.
 
 ```
-batalla-rpg/
+quiz-master/
 ├── package.json
 ├── tsconfig.json
 ├── vite.config.ts
@@ -285,10 +285,10 @@ npm run start         # Sirve en puerto 3001
 
 **Como servicio (systemd / PM2 / NSSM):**
 ```ini
-# systemd /etc/systemd/system/batalla-rpg.service
+# systemd /etc/systemd/system/quiz-master.service
 [Service]
 ExecStart=/usr/bin/node /ruta/dist/server/index.js
-WorkingDirectory=/ruta/batalla-rpg
+WorkingDirectory=/ruta/quiz-master
 Restart=always
 Environment=NODE_ENV=production PORT=3001
 ```

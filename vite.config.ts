@@ -47,9 +47,9 @@ export default defineConfig({
         sourcemap: false
       },
       manifest: {
-        name: 'BATALLA RPG',
-        short_name: 'Batalla RPG',
-        description: 'Juego educativo de preguntas con estética RPG',
+        name: 'Quiz Master',
+        short_name: 'Quiz Master',
+        description: 'Juego educativo multiplayer local de preguntas',
         theme_color: '#1e293b',
         background_color: '#0f172a',
         display: 'standalone',
