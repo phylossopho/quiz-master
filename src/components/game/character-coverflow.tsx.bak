@@ -1,0 +1,178 @@
+import type { ClassId } from '../../types/player';
+import { CLASSES } from '../../types/player';
+import { portrait } from '../../lib/assets';
+import { classTheme } from '../../lib/card-themes';
+import { cn } from '../../lib/cn';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useCharacterDrag } from '../../hooks/layout/useCharacterDrag';
+import { useEffect, useRef } from 'react';
+
+interface Props {
+  value: ClassId;
+  onChange: (id: ClassId) => void;
+}
+
+const CARD_GAP = 110;
+const ROTATION_Y_ANGLE = 45; // Inclinación 3D estilo iPod Cover Flow
+const SCALE_CENTER = 1.05;
+const SCALE_SIDE = 0.8;
+
+function getThemeVars(themeId: ClassId): Record<string, string> {
+  const theme = classTheme(themeId);
+  return {
+    '--theme-a': theme.a,
+    '--theme-b': theme.b,
+    '--card-icon': theme.iconSvg ? `url('data:image/svg+xml;utf8,${encodeURIComponent(theme.iconSvg)}')` : theme.icon,
+    '--card-icon-opacity': String(theme.iconOpacity ?? 0.17),
+    '--card-icon-size': theme.iconSize ?? '9rem',
+  };
+}
+
+export function CharacterCoverFlow({ value, onChange }: Props) {
+  const reduced = useReducedMotion();
+  const selectedIndex = Math.max(0, CLASSES.findIndex((c) => c.id === value));
+  const total = CLASSES.length;
+
+  const baseIndexRef = useRef(selectedIndex);
+
+  useEffect(() => {
+    baseIndexRef.current = selectedIndex;
+  }, [selectedIndex]);
+
+  const goTo = (index: number) => {
+    const next = ((index % total) + total) % total;
+    baseIndexRef.current = next;
+    onChange(CLASSES[next].id);
+  };
+
+  const { bind: dragBind } = useCharacterDrag({
+    onDrag: () => {
+      // El movimiento visual ocurre al soltar mediante el spring de Framer Motion
+    },
+    onEnd: (dx) => {
+      const steps = Math.round(dx / 60);
+      if (steps !== 0) {
+        goTo(baseIndexRef.current - steps);
+      }
+    },
+  });
+
+  const positions: { index: number; offset: number }[] = [];
+  const half = Math.floor(total / 2);
+
+  for (let i = 0; i < total; i++) {
+    const offset = i - half;
+    positions.push({ index: (selectedIndex + offset + total) % total, offset });
+  }
+
+  // Renderizar de afuera hacia adentro para mantener el apilamiento correcto
+  positions.sort((a, b) => Math.abs(b.offset) - Math.abs(a.offset));
+
+  return (
+    <div className="character-coverflow">
+      <button
+        type="button"
+        className="coverflow__nav coverflow__nav--prev"
+        onClick={() => goTo(selectedIndex - 1)}
+        aria-label="Personaje anterior"
+      >
+        <span className="sr-only">Personaje anterior</span>
+        &#8249;
+      </button>
+
+      <div
+        className="coverflow__stage"
+        {...dragBind}
+        style={{
+          width: '100%',
+          perspective: '1000px',
+          transformStyle: 'preserve-3d',
+          ...dragBind.style,
+        }}
+      >
+        {positions.map(({ index, offset }) => {
+          const character = CLASSES[index];
+          const isCenter = offset === 0;
+          const absOffset = Math.abs(offset);
+          const isEdgeWrap = absOffset === half && total > 3;
+
+          // En Cover Flow clásico, las tarjetas de la izquierda miran a la derecha (+) y viceversa (-)
+          const rotateY = isCenter ? 0 : offset < 0 ? ROTATION_Y_ANGLE : -ROTATION_Y_ANGLE;
+          // Se añade un ligero desplazamiento extra en X para que las tarjetas laterales no se encimen con la central
+          const x = offset * CARD_GAP + (isCenter ? 0 : Math.sign(offset) * 25);
+          const z = isCenter ? 40 : -absOffset * 50;
+          const scale = isCenter ? SCALE_CENTER : Math.max(0.55, SCALE_SIDE - (absOffset - 1) * 0.08);
+          // Oculta sutilmente el extremo más lejano para disimular el salto cíclico
+          const opacity = isEdgeWrap ? 0 : Math.max(0.4, 1 - absOffset * 0.2);
+          const zIndex = total - absOffset;
+
+          return (
+            <motion.div
+              key={character.id}
+              className={cn(
+                'coverflow__card',
+                isCenter && 'coverflow__card--center'
+              )}
+              style={{
+                zIndex,
+                transformOrigin: 'center center',
+                transformStyle: 'preserve-3d',
+                backfaceVisibility: 'hidden',
+                backgroundColor: '#ffffff',
+                backgroundImage: 'none',
+                pointerEvents: isEdgeWrap ? 'none' : 'auto',
+                ...getThemeVars(character.id),
+              }}
+              animate={
+                reduced
+                  ? { x, scale, opacity }
+                  : {
+                      x,
+                      z,
+                      rotateY,
+                      scale,
+                      opacity,
+                    }
+              }
+              initial={false}
+              transition={{
+                type: 'spring',
+                stiffness: 260,
+                damping: 26,
+                mass: 0.9,
+              }}
+              onClick={() => goTo(index)}
+              aria-pressed={isCenter}
+              data-id={character.id}
+              draggable={false}
+            >
+              <div className="coverflow__card__face">
+                <img
+                  src={portrait(character.id)}
+                  alt={character.name}
+                  className="coverflow__portrait"
+                  aria-hidden="true"
+                  draggable={false}
+                />
+                <span className="coverflow__name">{character.name}</span>
+                {isCenter && (
+                  <span className="coverflow__badge">Seleccionado</span>
+                )}
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      <button
+        type="button"
+        className="coverflow__nav coverflow__nav--next"
+        onClick={() => goTo(selectedIndex + 1)}
+        aria-label="Personaje siguiente"
+      >
+        <span className="sr-only">Personaje siguiente</span>
+        &#8250;
+      </button>
+    </div>
+  );
+}

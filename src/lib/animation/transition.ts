@@ -1,0 +1,1 @@
+export const spriteTransition = { duration: 0.51 };

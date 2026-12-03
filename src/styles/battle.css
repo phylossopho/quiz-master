@@ -1,0 +1,69 @@
+/* Fila de estado (preguntas + racha) */
+.battle-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--card-glass);
+  box-shadow: var(--shadow);
+  color: var(--fg);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .battle-status {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+.battle-stage__bg {
+  transition: opacity 0.15s ease;
+}
+
+/* Contenedor transparente del HUD; el fondo vive en cada tarjeta lateral */
+.battle-hud {
+  color: #ffffff;
+}
+
+.battle-hud-card {
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  color: #ffffff;
+}
+
+.battle-hud-card .hp__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.battle-hud-card .hp__name,
+.battle-hud-card .hp__value {
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  -webkit-text-stroke: 1.25px #000000;
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.98),
+    0 0 8px rgba(0, 0, 0, 0.85);
+}
+
+.battle-hud-card .hp__value {
+  font-variant-numeric: tabular-nums;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .battle-hud-card {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}

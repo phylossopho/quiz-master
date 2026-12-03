@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200" viewBox="0 0 200 200">
+  <title>Untitled-5</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect x="90" y="80" width="20" height="80" fill="#8b5cf6"/>
+    <circle cx="120" cy="80" r="20" fill="#8b5cf6"/>
+    <polygon points="112,60 104.854,63.527 103.708,71.413 98.146,65.706 90.292,67.053 94,60 90.292,52.947 98.146,54.294 103.708,48.587 104.854,56.473" fill="#8b5cf6"/>
+  </g>
+</svg>

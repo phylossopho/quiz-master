@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200" viewBox="0 0 200 200">
+  <title>Untitled-7</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M68 60 L132 60 C136.418 60 140 63.582 140 68 L140 132 C140 136.418 136.418 140 132 140 L68 140 C63.582 140 60 136.418 60 132 L60 68 C60 63.582 63.582 60 68 60 Z" fill="#8b5cf6"/>
+    <circle cx="91" cy="91" r="6" fill="#ffffff"/>
+    <circle cx="109" cy="91" r="6" fill="#ffffff"/>
+    <circle cx="91" cy="109" r="6" fill="#ffffff"/>
+    <circle cx="109" cy="109" r="6" fill="#ffffff"/>
+  </g>
+</svg>

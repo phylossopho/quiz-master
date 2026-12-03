@@ -1,0 +1,90 @@
+import { useEffect } from 'react';
+import { useGameStore } from '../store/gameStore';
+import { useSocket } from './useSocket';
+import { optionsFor } from '../lib/format';
+import type { Room } from '../types/room';
+
+export function useRoomEvents(onError: (message: string | null) => void) {
+  const s = useGameStore();
+  const { socket } = useSocket();
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const applyRoom = (room: Room) => {
+      s.setRoom(room);
+      s.setPlayers(room.players);
+    };
+
+    const queueForMe = (room: Room) => {
+      const myId = useGameStore.getState().playerId;
+      return (myId && room.queues[myId]) || room.questions;
+    };
+
+    const onCreated = (payload: { room: Room; playerId: string }) => {
+      s.setPlayerId(payload.playerId);
+      applyRoom(payload.room);
+      s.setMode('multi');
+      s.setScreen('lobby');
+    };
+
+    const onJoined = (payload: { room: Room; playerId: string }) => {
+      s.setPlayerId(payload.playerId);
+      applyRoom(payload.room);
+      s.setMode('multi');
+      s.setScreen('lobby');
+    };
+
+    const onUpdate = (room: Room) => applyRoom(room);
+
+    const onStarted = (room: Room) => {
+      applyRoom(room);
+      const queue = queueForMe(room);
+      s.setQuestions(queue);
+      s.setOptions(optionsFor(queue[room.current]));
+      s.resetStreak();
+      s.setScreen('game');
+    };
+
+    const onAnswered = (payload: { room: Room; correctOption: string; explanation: string }) => {
+      applyRoom(payload.room);
+      const current = useGameStore.getState();
+      current.registerResult(current.selected === payload.correctOption);
+      s.reveal();
+    };
+
+    const onNext = (room: Room) => {
+      applyRoom(room);
+      const queue = queueForMe(room);
+      s.setQuestions(queue);
+      s.setOptions(optionsFor(queue[room.current]));
+    };
+
+    const onFinished = (room: Room) => {
+      applyRoom(room);
+      s.setScreen('results');
+    };
+
+    const onErrorEvent = (payload: { message: string }) => onError(payload.message);
+
+    socket.on('room:created', onCreated);
+    socket.on('room:joined', onJoined);
+    socket.on('room:update', onUpdate);
+    socket.on('room:started', onStarted);
+    socket.on('room:answered', onAnswered);
+    socket.on('room:next', onNext);
+    socket.on('room:finished', onFinished);
+    socket.on('room:error', onErrorEvent);
+
+    return () => {
+      socket.off('room:created', onCreated);
+      socket.off('room:joined', onJoined);
+      socket.off('room:update', onUpdate);
+      socket.off('room:started', onStarted);
+      socket.off('room:answered', onAnswered);
+      socket.off('room:next', onNext);
+      socket.off('room:finished', onFinished);
+      socket.off('room:error', onErrorEvent);
+    };
+  }, [socket]);
+}

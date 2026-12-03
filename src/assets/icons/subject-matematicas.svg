@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200" viewBox="0 0 200 200">
+  <title>Untitled-1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M40 60 L160 60 C165.523 60 170 64.477 170 70 L170 70 C170 75.523 165.523 80 160 80 L40 80 C34.477 80 30 75.523 30 70 L30 70 C30 64.477 34.477 60 40 60 Z" fill="#0ea5e9"/>
+    <rect x="40" y="40" width="10" height="30" fill="#0ea5e9"/>
+    <rect x="70" y="40" width="10" height="30" fill="#0ea5e9"/>
+    <rect x="100" y="40" width="10" height="30" fill="#0ea5e9"/>
+    <rect x="130" y="40" width="10" height="30" fill="#0ea5e9"/>
+  </g>
+</svg>

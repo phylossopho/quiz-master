@@ -1,0 +1,75 @@
+{
+  "mcpServers": {
+    "effectcraft": {
+      "command": "effectcraft-cli",
+      "args": ["mcp"]
+    },
+    "vectorcraft": {
+      "command": "vectorcraft-cli",
+      "args": ["mcp", "--headless"]
+    },
+    "lightcraft": {
+      "command": "lightcraft-cli",
+      "args": ["mcp", "--library", "./library"]
+    },
+    "anicraft": {
+      "command": "anicraft-cli",
+      "args": [
+        "mcp",
+        "./animation/scene.anicraft",
+        "--automation-read-root",
+        "./animation",
+        "--automation-write-root",
+        "./animation"
+      ]
+    },
+    "figcraft": {
+      "command": "figcraft-cli",
+      "args": ["mcp"]
+    },
+    "photocraft": {
+      "command": "photocraft-cli",
+      "args": ["mcp"]
+    },
+    "filmcraft": {
+      "command": "filmcraft-cli",
+      "args": ["mcp"]
+    },
+    "designcraft": {
+      "command": "designcraft-cli",
+      "args": ["mcp"]
+    },
+    "wordcraft": {
+      "command": "wordcraft-cli",
+      "args": ["mcp"]
+    },
+    "soundcraft": {
+      "command": "soundcraft-cli",
+      "args": ["mcp"]
+    },
+    "deckcraft": {
+      "command": "deckcraft-cli",
+      "args": ["mcp"]
+    },
+    "cadcraft": {
+      "command": "cadcraft-cli",
+      "args": ["mcp"]
+    },
+    "gridcraft": {
+      "command": "gridcraft-cli",
+      "args": ["mcp"]
+    },
+    "materialcraft": {
+      "command": "materialcraft-cli",
+      "args": ["mcp"]
+    },
+    "texturecraft": {
+      "command": "texturecraft-cli",
+      "args": ["mcp"]
+    },
+    "pdfcraft": {
+      "command": "pdfcraft-cli",
+      "args": ["mcp", "--root", "./pdfs"]
+    }
+  }
+}

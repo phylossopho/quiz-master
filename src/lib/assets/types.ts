@@ -1,0 +1,1 @@
+export type SpriteState = 'espera' | 'ataque' | 'herido';

@@ -1,0 +1,333 @@
+[N1] Evaluación de aritmética básica v3
+[MATERIA] Educación Primaria
+[DESCRIPCION] Evaluación de aritmética básica con 54 problemas contextualizados de suma, resta, multiplicación y división. Los decimales aparecen únicamente cuando el contexto lo requiere.
+[N2] Aritmética básica
+[N3] Problemas fáciles
+[P] En una caja hay 24 lápices y en otra hay 15 lápices. ¿Cuántos lápices hay en total?
+[OK] 39 lápices
+[R] 38 lápices
+[R] 41 lápices
+[R] 35 lápices
+[EXPLICA] Se suman los lápices de las dos cajas: 24 + 15 = 39 lápices.
+[P] Mariana tenía 52 estampas y regaló 18. ¿Cuántas estampas le quedan?
+[OK] 34 estampas
+[R] 36 estampas
+[R] 30 estampas
+[R] 44 estampas
+[EXPLICA] Se resta lo que regaló: 52 - 18 = 34 estampas.
+[P] Un paquete tiene 6 galletas. Si Ana compra 7 paquetes, ¿cuántas galletas tiene?
+[OK] 42 galletas
+[R] 36 galletas
+[R] 48 galletas
+[R] 40 galletas
+[EXPLICA] Se multiplica el número de paquetes por las galletas de cada paquete: 7 × 6 = 42 galletas.
+[P] Se reparten 45 dulces entre 5 niños de manera equitativa. ¿Cuántos dulces recibe cada niño?
+[OK] 9 dulces
+[R] 8 dulces
+[R] 10 dulces
+[R] 7 dulces
+[EXPLICA] Se divide el total de dulces entre los niños: 45 ÷ 5 = 9 dulces.
+[P] En un salón hay 27 niños y llegan 14 más. ¿Cuántos niños hay ahora?
+[OK] 41 niños
+[R] 40 niños
+[R] 43 niños
+[R] 37 niños
+[EXPLICA] Se suman los niños que había y los que llegaron: 27 + 14 = 41 niños.
+[P] De 68 hojas, un alumno usa 25 para una tarea. ¿Cuántas hojas quedan?
+[OK] 43 hojas
+[R] 42 hojas
+[R] 45 hojas
+[R] 33 hojas
+[EXPLICA] Se resta el número de hojas usadas: 68 - 25 = 43 hojas.
+[P] Cada caja contiene 12 crayones. ¿Cuántos crayones hay en 4 cajas?
+[OK] 48 crayones
+[R] 44 crayones
+[R] 46 crayones
+[R] 52 crayones
+[EXPLICA] Se multiplica las cajas por los crayones de cada caja: 4 × 12 = 48 crayones.
+[P] Se reparten 72 canicas entre 8 amigos. ¿Cuántas canicas recibe cada amigo?
+[OK] 9 canicas
+[R] 8 canicas
+[R] 10 canicas
+[R] 7 canicas
+[EXPLICA] Se divide el total de canicas entre los amigos: 72 ÷ 8 = 9 canicas.
+[P] Un autobús lleva 35 personas y en una parada suben 16 más. ¿Cuántas personas lleva ahora?
+[OK] 51 personas
+[R] 49 personas
+[R] 52 personas
+[R] 45 personas
+[EXPLICA] Se suman las personas que estaban y las que subieron: 35 + 16 = 51 personas.
+[P] Luis tenía 90 pesos y gastó 27 pesos en útiles escolares. ¿Cuánto dinero le queda?
+[OK] 63 pesos
+[R] 62 pesos
+[R] 64 pesos
+[R] 53 pesos
+[EXPLICA] Se resta lo gastado: 90 - 27 = 63 pesos.
+[P] En cada fila del salón hay 6 sillas. Si hay 8 filas, ¿cuántas sillas hay en total?
+[OK] 48 sillas
+[R] 42 sillas
+[R] 54 sillas
+[R] 46 sillas
+[EXPLICA] Se multiplica las filas por las sillas de cada fila: 8 × 6 = 48 sillas.
+[P] Se reparten 56 manzanas en 7 canastas iguales. ¿Cuántas manzanas hay en cada canasta?
+[OK] 8 manzanas
+[R] 7 manzanas
+[R] 9 manzanas
+[R] 6 manzanas
+[EXPLICA] Se divide el total de manzanas entre las canastas: 56 ÷ 7 = 8 manzanas.
+[P] En una biblioteca hay 43 libros de cuentos y 36 libros de ciencia. ¿Cuántos libros hay en total?
+[OK] 79 libros
+[R] 78 libros
+[R] 80 libros
+[R] 73 libros
+[EXPLICA] Se suman los dos tipos de libros: 43 + 36 = 79 libros.
+[P] Un equipo tenía 61 puntos y perdió 19 puntos. ¿Cuántos puntos tiene ahora?
+[OK] 42 puntos
+[R] 43 puntos
+[R] 40 puntos
+[R] 52 puntos
+[EXPLICA] Se resta los puntos perdidos: 61 - 19 = 42 puntos.
+[P] Cada mochila tiene 9 cuadernos. ¿Cuántos cuadernos hay en 5 mochilas?
+[OK] 45 cuadernos
+[R] 40 cuadernos
+[R] 44 cuadernos
+[R] 54 cuadernos
+[EXPLICA] Se multiplica las mochilas por los cuadernos de cada una: 5 × 9 = 45 cuadernos.
+[P] Se reparten 81 botellas de agua entre 9 mesas. ¿Cuántas botellas recibe cada mesa?
+[OK] 9 botellas
+[R] 8 botellas
+[R] 10 botellas
+[R] 7 botellas
+[EXPLICA] Se divide el total de botellas entre las mesas: 81 ÷ 9 = 9 botellas.
+[P] En una excursión van 28 niños de quinto grado y 34 niños de sexto grado. ¿Cuántos niños van en total?
+[OK] 62 niños
+[R] 61 niños
+[R] 63 niños
+[R] 52 niños
+[EXPLICA] Se suman los niños de los dos grados: 28 + 34 = 62 niños.
+[P] Sofía ahorró 75 pesos y gastó 38 pesos en material de arte. ¿Cuánto dinero le queda?
+[OK] 37 pesos
+[R] 36 pesos
+[R] 38 pesos
+[R] 27 pesos
+[EXPLICA] Se resta lo gastado: 75 - 38 = 37 pesos.
+[N2] Aritmética básica
+[N3] Problemas intermedias
+[P] Una escuela recibió 250 cuadernos y 175 lápices. ¿Cuántos materiales recibió en total?
+[OK] 425 materiales
+[R] 415 materiales
+[R] 435 materiales
+[R] 325 materiales
+[EXPLICA] Se suman los cuadernos y los lápices: 250 + 175 = 425 materiales.
+[P] Había 480 libros en la biblioteca y se prestaron 135. ¿Cuántos libros quedaron en la biblioteca?
+[OK] 345 libros
+[R] 355 libros
+[R] 335 libros
+[R] 445 libros
+[EXPLICA] Se resta el número de libros prestados: 480 - 135 = 345 libros.
+[P] Cada salón recibió 24 cajas de material. Si hay 15 salones, ¿cuántas cajas se repartieron?
+[OK] 360 cajas
+[R] 350 cajas
+[R] 370 cajas
+[R] 240 cajas
+[EXPLICA] Se multiplica el número de salones por las cajas de cada salón: 15 × 24 = 360 cajas.
+[P] Se reparten 540 hojas entre 18 alumnos de manera equitativa. ¿Cuántas hojas recibe cada alumno?
+[OK] 30 hojas
+[R] 28 hojas
+[R] 32 hojas
+[R] 25 hojas
+[EXPLICA] Se divide el total de hojas entre los alumnos: 540 ÷ 18 = 30 hojas.
+[P] Un mercado vendió 326 kg de fruta el lunes y 289 kg el martes. ¿Cuántos kilogramos vendió en los dos días?
+[OK] 615 kg
+[R] 605 kg
+[R] 625 kg
+[R] 515 kg
+[EXPLICA] Se suman los kilogramos vendidos cada día: 326 + 289 = 615 kg.
+[P] Una tienda tenía 750 botellas de agua y vendió 268. ¿Cuántas botellas quedan?
+[OK] 482 botellas
+[R] 492 botellas
+[R] 472 botellas
+[R] 582 botellas
+[EXPLICA] Se resta el número de botellas vendidas: 750 - 268 = 482 botellas.
+[P] Cada autobús transporta 42 personas. ¿Cuántas personas transportan 12 autobuses?
+[OK] 504 personas
+[R] 494 personas
+[R] 514 personas
+[R] 404 personas
+[EXPLICA] Se multiplica el número de autobuses por las personas de cada autobús: 12 × 42 = 504 personas.
+[P] Se reparten 630 dulces entre 21 salones. ¿Cuántos dulces recibe cada salón?
+[OK] 30 dulces
+[R] 28 dulces
+[R] 32 dulces
+[R] 25 dulces
+[EXPLICA] Se divide el total de dulces entre los salones: 630 ÷ 21 = 30 dulces.
+[P] En una colecta se juntaron 465 pesos el primer día y 378 pesos el segundo. ¿Cuánto dinero se juntó en total?
+[OK] 843 pesos
+[R] 833 pesos
+[R] 853 pesos
+[R] 743 pesos
+[EXPLICA] Se suman lo recaudado los dos días: 465 + 378 = 843 pesos.
+[P] Un almacén tenía 900 cajas y envió 345. ¿Cuántas cajas quedan en el almacén?
+[OK] 555 cajas
+[R] 565 cajas
+[R] 545 cajas
+[R] 655 cajas
+[EXPLICA] Se resta el número de cajas enviadas: 900 - 345 = 555 cajas.
+[P] Cada estante tiene 35 libros. ¿Cuántos libros hay en 16 estantes?
+[OK] 560 libros
+[R] 550 libros
+[R] 570 libros
+[R] 460 libros
+[EXPLICA] Se multiplica el número de estantes por los libros de cada estante: 16 × 35 = 560 libros.
+[P] Se reparten 840 lápices entre 24 grupos. ¿Cuántos lápices recibe cada grupo?
+[OK] 35 lápices
+[R] 33 lápices
+[R] 37 lápices
+[R] 30 lápices
+[EXPLICA] Se divide el total de lápices entre los grupos: 840 ÷ 24 = 35 lápices.
+[P] Una granja produjo 268 huevos el lunes y 357 huevos el martes. ¿Cuántos huevos produjo en total?
+[OK] 625 huevos
+[R] 615 huevos
+[R] 635 huevos
+[R] 525 huevos
+[EXPLICA] Se suman los huevos producidos cada día: 268 + 357 = 625 huevos.
+[P] Había 650 plantas en un vivero y se vendieron 285. ¿Cuántas plantas quedan?
+[OK] 365 plantas
+[R] 375 plantas
+[R] 355 plantas
+[R] 465 plantas
+[EXPLICA] Se resta el número de plantas vendidas: 650 - 285 = 365 plantas.
+[P] Cada camión lleva 48 cajas. ¿Cuántas cajas transportan 14 camiones?
+[OK] 672 cajas
+[R] 662 cajas
+[R] 682 cajas
+[R] 572 cajas
+[EXPLICA] Se multiplica el número de camiones por las cajas de cada camión: 14 × 48 = 672 cajas.
+[P] Se reparten 960 botellas de agua entre 32 equipos. ¿Cuántas botellas recibe cada equipo?
+[OK] 30 botellas
+[R] 28 botellas
+[R] 32 botellas
+[R] 25 botellas
+[EXPLICA] Se divide el total de botellas entre los equipos: 960 ÷ 32 = 30 botellas.
+[P] Una tienda vendió 425 cuadernos en una semana y 386 cuadernos en la siguiente. ¿Cuántos cuadernos vendió en total?
+[OK] 811 cuadernos
+[R] 801 cuadernos
+[R] 821 cuadernos
+[R] 711 cuadernos
+[EXPLICA] Se suman los cuadernos vendidos en las dos semanas: 425 + 386 = 811 cuadernos.
+[P] Un depósito tenía 800 litros de agua y se usaron 265 litros. ¿Cuántos litros de agua quedan?
+[OK] 535 litros
+[R] 545 litros
+[R] 525 litros
+[R] 635 litros
+[EXPLICA] Se resta el agua utilizada: 800 - 265 = 535 litros.
+[N2] Aritmética básica
+[N3] Problemas difíciles
+[P] Una tienda recibió 1,250.75 pesos por la venta de útiles el lunes y 2,348.50 pesos el martes. ¿Cuánto dinero recibió en total?
+[OK] 3,599.25 pesos
+[R] 3,599.26 pesos
+[R] 3,599.15 pesos
+[R] 3,598.25 pesos
+[EXPLICA] Se suman las ventas de los dos días: 1,250.75 + 2,348.50 = 3,599.25 pesos.
+[P] Un vivero tenía 4,875 plantas y vendió 1,286. ¿Cuántas plantas quedan?
+[OK] 3,589 plantas
+[R] 3,588 plantas
+[R] 3,690 plantas
+[R] 3,489 plantas
+[EXPLICA] Se resta el número de plantas vendidas: 4,875 - 1,286 = 3,589 plantas.
+[P] Cada caja de material cuesta 48.75 pesos. ¿Cuánto cuestan 25 cajas?
+[OK] 1,218.75 pesos
+[R] 1,218.76 pesos
+[R] 1,218.65 pesos
+[R] 1,217.75 pesos
+[EXPLICA] Se multiplica el precio de cada caja por el número de cajas: 25 × 48.75 = 1,218.75 pesos.
+[P] Una escuela compró 3,750 hojas y las repartió en 25 salones. ¿Cuántas hojas recibe cada salón?
+[OK] 150 hojas
+[R] 148 hojas
+[R] 152 hojas
+[R] 145 hojas
+[EXPLICA] Se divide el total de hojas entre los salones: 3,750 ÷ 25 = 150 hojas.
+[P] Un mercado vendió 2,468.35 kg de fruta el viernes y 1,876.90 kg el sábado. ¿Cuántos kilogramos vendió en total?
+[OK] 4,345.25 kg
+[R] 4,345.26 kg
+[R] 4,345.15 kg
+[R] 4,344.25 kg
+[EXPLICA] Se suman los kilogramos vendidos cada día: 2,468.35 + 1,876.90 = 4,345.25 kg.
+[P] Una tienda tenía 6,540.80 pesos en caja y gastó 2,375.65 pesos en mercancía. ¿Cuánto dinero queda?
+[OK] 4,165.15 pesos
+[R] 4,165.16 pesos
+[R] 4,165.05 pesos
+[R] 4,164.15 pesos
+[EXPLICA] Se resta el gasto: 6,540.80 - 2,375.65 = 4,165.15 pesos.
+[P] Cada paquete de semillas cuesta 36.80 pesos. ¿Cuánto cuestan 45 paquetes?
+[OK] 1,656 pesos
+[R] 1,656.01 pesos
+[R] 1,655 pesos
+[R] 1,657 pesos
+[EXPLICA] Se multiplica el precio de cada paquete por la cantidad: 45 × 36.80 = 1,656 pesos.
+[P] Se reparten 5,250 litros de agua entre 30 comunidades. ¿Cuántos litros recibe cada comunidad?
+[OK] 175 litros
+[R] 173 litros
+[R] 177 litros
+[R] 170 litros
+[EXPLICA] Se divide el total de litros entre las comunidades: 5,250 ÷ 30 = 175 litros.
+[P] Al pesar 3 manzanas, la báscula marca 1.23 kg. Si al agregar una cuarta manzana la báscula marca 1.60 kg, ¿cuánto pesa la última manzana?
+[OK] 0.37 kg
+[R] 0.38 kg
+[R] 0.47 kg
+[R] 0.27 kg
+[EXPLICA] Se resta el peso inicial del peso total: 1.60 - 1.23 = 0.37 kg.
+[P] Un almacén tenía 8,760 cajas y envió 3,468. ¿Cuántas cajas quedan?
+[OK] 5,292 cajas
+[R] 5,291 cajas
+[R] 5,293 cajas
+[R] 5,192 cajas
+[EXPLICA] Se resta el número de cajas enviadas: 8,760 - 3,468 = 5,292 cajas.
+[P] Cada metro de tela cuesta 85.60 pesos. ¿Cuánto cuestan 32 metros?
+[OK] 2,739.20 pesos
+[R] 2,739.21 pesos
+[R] 2,739.10 pesos
+[R] 2,738.20 pesos
+[EXPLICA] Se multiplica el precio por metro por los metros comprados: 32 × 85.60 = 2,739.20 pesos.
+[P] Se reparten 7,200 pesos entre 24 salones para material escolar. ¿Cuánto dinero recibe cada salón?
+[OK] 300 pesos
+[R] 298 pesos
+[R] 302 pesos
+[R] 295 pesos
+[EXPLICA] Se divide el total de pesos entre los salones: 7,200 ÷ 24 = 300 pesos.
+[P] Una cooperativa vendió 4,365.80 kg de maíz en una semana y 2,786.45 kg en la siguiente. ¿Cuántos kilogramos vendió en total?
+[OK] 7,152.25 kg
+[R] 7,152.26 kg
+[R] 7,152.15 kg
+[R] 7,151.25 kg
+[EXPLICA] Se suman los kilogramos vendidos en las dos semanas: 4,365.80 + 2,786.45 = 7,152.25 kg.
+[P] Una escuela tenía 9,480.75 pesos para una excursión y gastó 3,265.40 pesos en transporte. ¿Cuánto dinero queda?
+[OK] 6,215.35 pesos
+[R] 6,215.36 pesos
+[R] 6,215.25 pesos
+[R] 6,214.35 pesos
+[EXPLICA] Se resta el gasto de transporte: 9,480.75 - 3,265.40 = 6,215.35 pesos.
+[P] Cada kit de laboratorio cuesta 125.45 pesos. ¿Cuánto cuestan 28 kits?
+[OK] 3,512.60 pesos
+[R] 3,512.61 pesos
+[R] 3,512.50 pesos
+[R] 3,511.60 pesos
+[EXPLICA] Se multiplica el precio de cada kit por la cantidad: 28 × 125.45 = 3,512.60 pesos.
+[P] Se reparten 8,400 hojas entre 35 grupos. ¿Cuántas hojas recibe cada grupo?
+[OK] 240 hojas
+[R] 238 hojas
+[R] 242 hojas
+[R] 235 hojas
+[EXPLICA] Se divide el total de hojas entre los grupos: 8,400 ÷ 35 = 240 hojas.
+[P] Una tienda vendió 2,875.60 pesos en útiles por la mañana y 3,164.85 pesos por la tarde. ¿Cuánto dinero vendió en total?
+[OK] 6,040.45 pesos
+[R] 6,040.46 pesos
+[R] 6,040.35 pesos
+[R] 6,039.45 pesos
+[EXPLICA] Se suman las ventas de la mañana y la tarde: 2,875.60 + 3,164.85 = 6,040.45 pesos.
+[P] Un tanque tenía 6,850.50 litros de agua y se utilizaron 2,478.65 litros. ¿Cuántos litros de agua quedan?
+[OK] 4,371.85 litros
+[R] 4,371.86 litros
+[R] 4,371.75 litros
+[R] 4,370.85 litros
+[EXPLICA] Se resta el agua utilizada: 6,850.50 - 2,478.65 = 4,371.85 litros.

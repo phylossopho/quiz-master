@@ -1,0 +1,4 @@
+/* Tamaño de texto general (no afecta a la pantalla de batalla) */
+.general-ui :where(p, span, button, label, input, select, textarea, li, a, code, small) {
+  font-size: var(--general-text-size, 16px) !important;
+}
