@@ -32,5 +32,9 @@ export function startGame(code: string, playerId: string): Room {
   room.status = 'playing';
   room.finishedBy = undefined;
   room.backgroundIndex = 1 + Math.floor(Math.random() * 12);
+  room.turn = room.hostId;
+  room.phase = 'select';
+  room.selectedQuestion = null;
+  room.answered = false;
   return room;
 }

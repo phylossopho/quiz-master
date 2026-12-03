@@ -7,6 +7,7 @@ import { selectTest } from '../rooms/selectTest';
 import { startGame } from '../rooms/startGame';
 import { nextRound } from '../rooms/nextRound';
 import { submitAnswer } from '../rooms/submitAnswer';
+import { selectQuestion } from '../rooms/selectQuestion';
 import { rooms } from '../rooms/roomStore';
 import { emitToRoom } from './emitToRoom';
 import { logger } from '../utils/logger';
@@ -92,13 +93,38 @@ export function registerSocketHandlers(io: Server): void {
         if (result.knockedOut) {
           emitToRoom(io, code, 'room:finished', result.room);
         } else {
-          socket.emit('room:answered', {
-            room: result.room,
+          // Notify the attacker that the defender answered
+          const room = result.room;
+          const attacker = room.turn;
+          io.to(attacker).emit('room:answered', {
+            room,
+            correct: result.correct,
             correctOption: result.correctOption,
             explanation: result.explanation
           });
-          emitToRoom(io, code, 'room:update', result.room);
+          // Notify everyone of the update
+          emitToRoom(io, code, 'room:update', room);
         }
+      } catch (error) {
+        fail(socket, error);
+      }
+    });
+
+    socket.on('room:selectQuestion', (payload: { index: number }) => {
+      try {
+        const code = socket.data.roomCode as string;
+        const result = selectQuestion(code, socket.id, payload.index);
+        // Notify the defender of the selected question
+        const room = result.room;
+        const defender = room.players.find((p) => p.id !== room.turn);
+        if (defender) {
+          io.to(defender.id).emit('room:questionSelected', {
+            room,
+            question: result.question
+          });
+        }
+        // Update everyone
+        emitToRoom(io, code, 'room:update', room);
       } catch (error) {
         fail(socket, error);
       }
@@ -112,6 +138,7 @@ export function registerSocketHandlers(io: Server): void {
           emitToRoom(io, code, 'room:finished', room);
         } else {
           emitToRoom(io, code, 'room:next', room);
+          emitToRoom(io, code, 'room:update', room);
         }
       } catch (error) {
         fail(socket, error);

@@ -3,6 +3,7 @@ import { useGameStore } from '../store/gameStore';
 import { useSocket } from './useSocket';
 import { optionsFor } from '../lib/format';
 import type { Room } from '../types/room';
+import type { Question } from '../types/question';
 
 export function useRoomEvents(onError: (message: string | null) => void) {
   const s = useGameStore();
@@ -46,18 +47,28 @@ export function useRoomEvents(onError: (message: string | null) => void) {
       s.setScreen('game');
     };
 
-    const onAnswered = (payload: { room: Room; correctOption: string; explanation: string }) => {
+    const onAnswered = (payload: { room: Room; correct: boolean; correctOption: string; explanation: string }) => {
       applyRoom(payload.room);
       const current = useGameStore.getState();
       current.registerResult(current.selected === payload.correctOption);
       s.reveal();
     };
 
+    const onQuestionSelected = (payload: { room: Room; question: Question }) => {
+      applyRoom(payload.room);
+      const q = payload.question;
+      s.setQuestions([q]);
+      s.setOptions(optionsFor(q));
+      s.resetStreak();
+    };
+
     const onNext = (room: Room) => {
       applyRoom(room);
       const queue = queueForMe(room);
       s.setQuestions(queue);
-      s.setOptions(optionsFor(queue[room.current]));
+      if (queue[room.current]) {
+        s.setOptions(optionsFor(queue[room.current]));
+      }
     };
 
     const onFinished = (room: Room) => {
@@ -72,6 +83,7 @@ export function useRoomEvents(onError: (message: string | null) => void) {
     socket.on('room:update', onUpdate);
     socket.on('room:started', onStarted);
     socket.on('room:answered', onAnswered);
+    socket.on('room:questionSelected', onQuestionSelected);
     socket.on('room:next', onNext);
     socket.on('room:finished', onFinished);
     socket.on('room:error', onErrorEvent);
@@ -82,6 +94,7 @@ export function useRoomEvents(onError: (message: string | null) => void) {
       socket.off('room:update', onUpdate);
       socket.off('room:started', onStarted);
       socket.off('room:answered', onAnswered);
+      socket.off('room:questionSelected', onQuestionSelected);
       socket.off('room:next', onNext);
       socket.off('room:finished', onFinished);
       socket.off('room:error', onErrorEvent);

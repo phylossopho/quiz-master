@@ -3,6 +3,8 @@ import type { Question, TestSet } from './question';
 
 export type RoomStatus = 'lobby' | 'playing' | 'finished';
 
+export type RoomPhase = 'select' | 'answer';
+
 export interface Room {
   code: string;
   hostId: string;
@@ -11,7 +13,11 @@ export interface Room {
   current: number;
   status: RoomStatus;
   backgroundIndex: number;
-  finishedBy?: 'ko';
+  finishedBy?: 'ko' | 'timeout' | 'questions';
   assignments: Record<string, TestSet>;
   queues: Record<string, Question[]>;
+  turn: string;
+  phase: RoomPhase;
+  selectedQuestion: Question | null;
+  answered: boolean;
 }
