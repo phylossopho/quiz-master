@@ -39,7 +39,7 @@ export function CharacterStack({ value, onChange }: Props) {
   slots.sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
 
   return (
-    <div className="character-stack">
+    <div className="character-stack" data-no-swipe>
       <button
         type="button"
         className="character-stack__nav character-stack__nav--prev"

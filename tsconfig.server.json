@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "lib": ["ES2020", "DOM"],
+    "outDir": "dist-server",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true
+  },
+  "include": ["server/**/*.ts", "src/lib/**/*.ts", "src/types/**/*.ts"],
+  "exclude": ["src/lib/layout.ts", "src/lib/layout/**", "src/lib/settings/**", "src/lib/sound/**", "src/lib/assets/**"]
+}

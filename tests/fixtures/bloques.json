@@ -1,0 +1,26 @@
+{
+  "titulo": "Español fixture",
+  "materia": "Español",
+  "bloques": [
+    {
+      "numero": 1,
+      "titulo": "La prehistoria",
+      "preguntas": [
+        {
+          "id": "esp-1",
+          "pregunta": "¿Qué tipo de palabra es rápidamente?",
+          "opciones": [
+            { "id": "opcion_1", "texto": "Adverbio" },
+            { "id": "opcion_2", "texto": "Adjetivo" },
+            { "id": "opcion_3", "texto": "Sustantivo" },
+            { "id": "opcion_4", "texto": "Verbo" }
+          ],
+          "respuesta": {
+            "opcionCorrectaId": "opcion_1",
+            "textoCorrecto": "Adverbio"
+          }
+        }
+      ]
+    }
+  ]
+}

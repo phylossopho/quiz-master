@@ -1,0 +1,29 @@
+- generic [ref=e4]:
+  - banner [ref=e14]:
+    - generic [ref=e15]:
+      - generic [aria-hidden] [ref=e16]: ⚔
+      - generic [ref=e17]: BATALLA RPG
+  - main [ref=e5]:
+    - button "Ayuda de navegación" [ref=e18] [cursor=pointer]: "?"
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - heading "Elige cómo jugar" [level=1] [ref=e21]
+        - paragraph [ref=e22]: Dos formas de aprender. Una misma batalla.
+      - generic [ref=e23]:
+        - button "Práctica libre Sin tiempo. Elige nivel y revisa explicaciones. Entrar" [ref=e24] [cursor=pointer]:
+          - generic [ref=e29]:
+            - heading "Práctica libre" [level=2] [ref=e30]
+            - paragraph [ref=e31]: Sin tiempo. Elige nivel y revisa explicaciones.
+          - generic [ref=e32]: Entrar
+        - button "Multijugador Crea o únete a una sala con código. Entrar" [ref=e33] [cursor=pointer]:
+          - generic [ref=e39]:
+            - heading "Multijugador" [level=2] [ref=e40]
+            - paragraph [ref=e41]: Crea o únete a una sala con código.
+          - generic [ref=e42]: Entrar
+        - button "Biblioteca de tests Importa tus tests y repasa por materia y nivel. Abrir" [ref=e43] [cursor=pointer]:
+          - generic [ref=e48]:
+            - heading "Biblioteca de tests" [level=2] [ref=e49]
+            - paragraph [ref=e50]: Importa tus tests y repasa por materia y nivel.
+          - generic [ref=e51]: Abrir
+  - button "Configuración general" [ref=e52] [cursor=pointer]
+  - contentinfo [ref=e56]: Juego educativo de preguntas · Hecho con React + Socket.io

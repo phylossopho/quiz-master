@@ -1,0 +1,7 @@
+- main [ref=f1e5]:
+  - button [ref=f1e6] [cursor=pointer]:
+    - generic [ref=f1e7]:
+      - generic [ref=f1e8]: Educativo · Multijugador · Sin prisa
+      - heading "bienvenido a QUIZ MASTER" [level=1] [ref=f1e9]
+      - paragraph [ref=f1e10]: conviértete en el amo de los retos
+      - paragraph [ref=f1e11]: pulsa en cualquier parte para continuar

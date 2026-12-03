@@ -1,0 +1,58 @@
+- generic [ref=f2e4]:
+  - main [ref=f2e7]:
+    - generic [ref=f2e73]:
+      - generic [ref=f2e74]:
+        - generic [ref=f2e75]: Pregunta 2 de 18
+        - generic "Racha de respuestas correctas" [ref=f2e76]:
+          - generic [aria-hidden] [ref=f2e77]: 🔥
+          - text: Racha 0
+      - region "Zona de combate" [ref=f2e78]:
+        - img "Tu personaje" [ref=f2e80]
+        - img "Enemigo" [ref=f2e82]
+        - generic:
+          - generic [ref=f2e85]:
+            - generic [ref=f2e86]: Tú
+            - generic [ref=f2e87]: 91/100
+          - generic [ref=f2e92]:
+            - generic [ref=f2e93]: Arquero
+            - generic [ref=f2e94]: 100/100
+      - region "Pregunta" [ref=f2e98]:
+        - paragraph [ref=f2e99]: El enemigo pregunta
+        - heading "Se reparten 630 dulces entre 21 salones. ¿Cuántos dulces recibe cada salón?" [level=2] [ref=f2e139]
+      - region "Respuestas" [ref=f2e103]:
+        - generic [ref=f2e104]:
+          - button "1 28 dulces" [ref=f2e140] [cursor=pointer]:
+            - generic [ref=f2e141]: "1"
+            - generic [ref=f2e142]: 28 dulces
+          - button "2 25 dulces" [ref=f2e143] [cursor=pointer]:
+            - generic [ref=f2e144]: "2"
+            - generic [ref=f2e145]: 25 dulces
+          - button "3 32 dulces" [ref=f2e146] [cursor=pointer]:
+            - generic [ref=f2e147]: "3"
+            - generic [ref=f2e148]: 32 dulces
+          - button "4 30 dulces" [ref=f2e149] [cursor=pointer]:
+            - generic [ref=f2e150]: "4"
+            - generic [ref=f2e151]: 30 dulces
+  - button "Configuración" [ref=f2e120] [cursor=pointer]
+  - dialog "Configuración" [ref=f2e52]:
+    - generic [ref=f2e53]:
+      - heading "Configuración" [level=2] [ref=f2e54]
+      - button "Cerrar configuración" [ref=f2e55] [cursor=pointer]: ×
+    - generic [ref=f2e56]:
+      - tablist "Secciones de configuración" [ref=f2e57]:
+        - tab "Layout" [ref=f2e58] [cursor=pointer]
+        - tab "Datos" [ref=f2e59] [cursor=pointer]
+        - tab "Botones" [ref=f2e60] [cursor=pointer]
+        - tab "Texto" [ref=f2e61] [cursor=pointer]
+        - tab "Comportamiento" [selected] [ref=f2e62] [cursor=pointer]
+      - tabpanel [ref=f2e63]:
+        - generic [ref=f2e155]:
+          - generic [ref=f2e156]:
+            - checkbox "Avanzar automáticamente a la siguiente pregunta" [checked] [active] [ref=f2e157]
+            - text: Avanzar automáticamente a la siguiente pregunta
+          - generic [ref=f2e158]:
+            - generic [ref=f2e159]:
+              - text: "Retardo del auto-avance:"
+              - strong [ref=f2e160]: 600 ms
+            - 'slider "Retardo del auto-avance: 600 ms Solo en modo individual y contra bots." [ref=f2e161]': "600"
+            - generic [ref=f2e162]: Solo en modo individual y contra bots.

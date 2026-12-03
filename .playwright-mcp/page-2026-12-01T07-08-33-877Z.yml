@@ -1,0 +1,37 @@
+- generic [ref=f2e4]:
+  - main [ref=f2e7]:
+    - generic [ref=f2e73]:
+      - generic [ref=f2e74]:
+        - generic [ref=f2e75]: Pregunta 1 de 18
+        - generic "Racha de respuestas correctas" [ref=f2e76]:
+          - generic [aria-hidden] [ref=f2e77]: 🔥
+          - text: Racha 0
+      - region "Zona de combate" [ref=f2e78]:
+        - img "Tu personaje" [ref=f2e80]
+        - img "Enemigo" [ref=f2e82]
+        - generic:
+          - generic [ref=f2e85]:
+            - generic [ref=f2e86]: Tú
+            - generic [ref=f2e87]: 91/100
+          - generic [ref=f2e92]:
+            - generic [ref=f2e93]: Arquero
+            - generic [ref=f2e94]: 100/100
+      - region "Pregunta" [ref=f2e98]:
+        - paragraph [ref=f2e99]: El enemigo pregunta
+        - heading "Una escuela recibió 250 cuadernos y 175 lápices. ¿Cuántos materiales recibió en total?" [level=2] [ref=f2e101]
+      - region "Respuestas" [ref=f2e103]:
+        - generic [ref=f2e104]:
+          - button "1 325 materiales" [disabled] [pressed] [ref=f2e105]:
+            - generic [ref=f2e106]: "1"
+            - generic [ref=f2e107]: 325 materiales
+          - button "2 435 materiales" [disabled] [ref=f2e108]:
+            - generic [ref=f2e109]: "2"
+            - generic [ref=f2e110]: 435 materiales
+          - button "3 415 materiales" [disabled] [ref=f2e111]:
+            - generic [ref=f2e112]: "3"
+            - generic [ref=f2e113]: 415 materiales
+          - button "4 425 materiales" [disabled] [ref=f2e114]:
+            - generic [ref=f2e115]: "4"
+            - generic [ref=f2e116]: 425 materiales
+            - generic [aria-hidden] [ref=f2e137]: ✅
+  - button "Configuración" [ref=f2e120] [cursor=pointer]

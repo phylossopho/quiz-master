@@ -1,0 +1,33 @@
+- generic [ref=e4]:
+  - banner [ref=e14]:
+    - generic [ref=e15]:
+      - generic [aria-hidden] [ref=e16]: ⚔
+      - generic [ref=e17]: BATALLA RPG
+  - main [ref=e5]:
+    - button "Ayuda de navegación" [ref=e18] [cursor=pointer]: "?"
+    - generic [ref=e73]:
+      - generic [ref=e74]:
+        - heading "Nivel" [level=1] [ref=e75]
+        - paragraph [ref=e76]: Se eligen las preguntas por dificultad. Todas mezcla los tres bloques.
+      - generic [ref=e77]:
+        - button "Todas Mezcla de los tres niveles. Jugar" [ref=e78] [cursor=pointer]:
+          - generic [ref=e83]:
+            - text: Todas
+            - paragraph [ref=e84]: Mezcla de los tres niveles.
+          - generic [ref=e85]: Jugar
+        - button "Fácil Problemas directos de una operación. Jugar" [ref=e86] [cursor=pointer]:
+          - generic [ref=e91]:
+            - text: Fácil
+            - paragraph [ref=e92]: Problemas directos de una operación.
+          - generic [ref=e93]: Jugar
+        - button "Medio Operaciones combinadas. Jugar" [ref=e94] [cursor=pointer]:
+          - generic [ref=e99]:
+            - text: Medio
+            - paragraph [ref=e100]: Operaciones combinadas.
+          - generic [ref=e101]: Jugar
+        - button "Difícil Problemas de varios pasos. Jugar" [ref=e102] [cursor=pointer]:
+          - generic [ref=e107]:
+            - text: Difícil
+            - paragraph [ref=e108]: Problemas de varios pasos.
+          - generic [ref=e109]: Jugar
+  - contentinfo [ref=e56]: Juego educativo de preguntas · Hecho con React + Socket.io

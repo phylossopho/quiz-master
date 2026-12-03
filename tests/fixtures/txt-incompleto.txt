@@ -1,0 +1,7 @@
+[N3] Fácil
+[P] ¿Pregunta sin respuesta correcta?
+[R] Uno
+[R] Dos
+[P] ¿Pregunta con pocos distractores?
+[OK] Tres
+[R] Cuatro

@@ -1,0 +1,36 @@
+- generic [ref=f9e4]:
+  - banner [ref=f9e14]:
+    - generic [ref=f9e15]:
+      - generic [aria-hidden] [ref=f9e16]: ⚔
+      - generic [ref=f9e17]: BATALLA RPG
+  - main [ref=f9e5]:
+    - button "Ayuda de navegación" [ref=f9e18] [cursor=pointer]: "?"
+    - generic [ref=f9e110]:
+      - generic [ref=f9e111]:
+        - heading "Elige tu personaje" [level=1] [ref=f9e112]
+        - paragraph [ref=f9e113]: Cada clase tiene ventaja y desventaja circular.
+      - generic [ref=f9e114]:
+        - button "Personaje anterior" [ref=f9e115] [cursor=pointer]: ‹
+        - generic [ref=f9e117]:
+          - generic [ref=f9e118] [cursor=pointer]
+          - generic [ref=f9e119] [cursor=pointer]
+          - generic [ref=f9e120] [cursor=pointer]
+          - generic [ref=f9e121] [cursor=pointer]
+          - generic [ref=f9e122] [cursor=pointer]
+          - generic [ref=f9e123] [cursor=pointer]
+          - generic [ref=f9e124] [cursor=pointer]
+          - generic [ref=f9e125] [cursor=pointer]
+          - generic [ref=f9e126] [cursor=pointer]
+          - generic [ref=f9e127] [cursor=pointer]
+          - generic [ref=f9e128] [cursor=pointer]
+        - button "Personaje siguiente" [ref=f9e129] [cursor=pointer]: ›
+      - generic [ref=f9e132]:
+        - heading "¿Confirmar personaje?" [level=2] [ref=f9e133]
+        - paragraph [ref=f9e134]:
+          - text: Has elegido
+          - strong [ref=f9e135]: guerrero
+          - text: . ¿Quieres empezar la partida?
+        - generic [ref=f9e136]:
+          - button "Cancelar" [ref=f9e137] [cursor=pointer]
+          - button "Empezar" [ref=f9e138] [cursor=pointer]
+  - contentinfo [ref=f9e56]: Juego educativo de preguntas · Hecho con React + Socket.io

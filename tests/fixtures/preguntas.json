@@ -1,0 +1,18 @@
+{
+  "titulo": "Historia fixture",
+  "materia": "Historia",
+  "preguntas": [
+    {
+      "id": "hist-1",
+      "pregunta": "¿En qué continente se originó el ser humano?",
+      "respuesta_correcta": "África",
+      "respuestas_incorrectas": ["Europa", "Asia", "América", "Oceanía", "Antártida"]
+    },
+    {
+      "id": "hist-2",
+      "pregunta": "¿Qué invención marca el fin de la prehistoria?",
+      "respuesta_correcta": "La escritura",
+      "respuestas_incorrectas": ["El fuego", "La rueda", "La agricultura", "El metal"]
+    }
+  ]
+}

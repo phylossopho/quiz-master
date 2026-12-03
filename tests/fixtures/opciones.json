@@ -1,0 +1,18 @@
+{
+  "title": "Matemáticas fixture",
+  "subject": "Matemáticas",
+  "questions": [
+    {
+      "id": "mat-1",
+      "prompt": "¿Cuánto es 25 + 18?",
+      "opciones": {
+        "A": "33",
+        "B": "43",
+        "C": "42",
+        "D": "53"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "25 + 18 = 43."
+    }
+  ]
+}

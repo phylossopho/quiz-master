@@ -1,0 +1,27 @@
+- generic [ref=f4e4]:
+  - banner [ref=f4e14]:
+    - generic [ref=f4e15]:
+      - generic [aria-hidden] [ref=f4e16]: ⚔
+      - generic [ref=f4e17]: BATALLA RPG
+  - main [ref=f4e5]:
+    - button "Ayuda de navegación" [ref=f4e18] [cursor=pointer]: "?"
+    - generic [ref=f4e110]:
+      - generic [ref=f4e111]:
+        - heading "Elige tu personaje" [level=1] [ref=f4e112]
+        - paragraph [ref=f4e113]: Cada clase tiene ventaja y desventaja circular.
+      - generic [ref=f4e114]:
+        - button "Personaje anterior" [ref=f4e115] [cursor=pointer]: ‹
+        - generic:
+          - generic [ref=f4e117] [cursor=pointer]
+          - generic [ref=f4e118] [cursor=pointer]
+          - generic [ref=f4e119] [cursor=pointer]
+          - generic [ref=f4e120] [cursor=pointer]
+          - generic [ref=f4e121] [cursor=pointer]
+          - generic [ref=f4e122] [cursor=pointer]
+          - generic [ref=f4e123] [cursor=pointer]
+          - generic [ref=f4e124] [cursor=pointer]
+          - generic [ref=f4e125] [cursor=pointer]
+          - generic [ref=f4e126] [cursor=pointer]
+          - generic [ref=f4e127] [cursor=pointer]
+        - button "Personaje siguiente" [ref=f4e128] [cursor=pointer]: ›
+  - contentinfo [ref=f4e56]: Juego educativo de preguntas · Hecho con React + Socket.io

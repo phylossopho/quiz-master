@@ -98,7 +98,7 @@ export function CharacterCoverFlow({ value, onChange, onCenterClick }: Props) {
   positions.sort((a, b) => Math.abs(b.offset) - Math.abs(a.offset));
 
   return (
-    <div className="character-coverflow">
+    <div className="character-coverflow" data-no-swipe>
       <button
         type="button"
         className="coverflow__nav coverflow__nav--prev"

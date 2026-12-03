@@ -1,0 +1,15 @@
+[N3] Problemas fáciles
+[P] ¿Cuánto es 8 × 7?
+[OK] 56
+[R] 54
+[R] 48
+[R] 63
+[R] 64
+[EXPLICA] 8 × 7 = 56.
+[P] ¿Cuánto es 76 - 29?
+[OK] 47
+[R] 53
+[R] 57
+[R] 46
+[R] 45
+[EXPLICA] 76 - 29 = 47.

@@ -1,0 +1,77 @@
+- generic [ref=e4]:
+  - main [ref=e12]:
+    - generic [ref=e82]:
+      - generic [ref=e83]:
+        - generic [ref=e84]: Pregunta 1 de 18
+        - generic "Racha de respuestas correctas" [ref=e85]:
+          - generic [aria-hidden] [ref=e86]: 🔥
+          - text: Racha 0
+      - region "Zona de combate" [ref=e87]:
+        - img "Tu personaje" [ref=e89]
+        - img "Enemigo" [ref=e91]
+        - generic:
+          - generic [ref=e94]:
+            - generic [ref=e95]: Tú
+            - generic [ref=e96]: 100/100
+          - generic [ref=e101]:
+            - generic [ref=e102]: Asesino
+            - generic [ref=e103]: 100/100
+      - region "Pregunta" [ref=e107]:
+        - paragraph [ref=e108]: El enemigo pregunta
+        - heading "Mariana tenía 52 estampas y regaló 18. ¿Cuántas estampas le quedan?" [level=2] [ref=e110]
+      - region "Respuestas" [ref=e112]:
+        - generic [ref=e113]:
+          - button "1 30 estampas" [ref=e114] [cursor=pointer]:
+            - generic [ref=e115]: "1"
+            - generic [ref=e116]: 30 estampas
+          - button "2 36 estampas" [ref=e117] [cursor=pointer]:
+            - generic [ref=e118]: "2"
+            - generic [ref=e119]: 36 estampas
+          - button "3 44 estampas" [ref=e120] [cursor=pointer]:
+            - generic [ref=e121]: "3"
+            - generic [ref=e122]: 44 estampas
+          - button "4 34 estampas" [ref=e123] [cursor=pointer]:
+            - generic [ref=e124]: "4"
+            - generic [ref=e125]: 34 estampas
+      - region "Feedback" [ref=e127]:
+        - paragraph [ref=e128]: Aquí aparecerá la explicación y el botón para continuar cuando respondas.
+  - button "Configuración" [ref=e129] [cursor=pointer]
+  - dialog "Configuración" [ref=e133]:
+    - generic [ref=e134]:
+      - heading "Configuración" [level=2] [ref=e135]
+      - button "Cerrar configuración" [ref=e136] [cursor=pointer]: ×
+    - generic [ref=e137]:
+      - tablist "Secciones de configuración" [ref=e138]:
+        - tab "Layout" [ref=e139] [cursor=pointer]
+        - tab "Datos" [ref=e140] [cursor=pointer]
+        - tab "Botones" [ref=e141] [cursor=pointer]
+        - tab "Texto" [active] [selected] [ref=e142] [cursor=pointer]
+        - tab "Comportamiento" [ref=e143] [cursor=pointer]
+        - tab "Apariencia" [ref=e144] [cursor=pointer]
+      - tabpanel [ref=e145]:
+        - generic [ref=e155]:
+          - generic [ref=e156]:
+            - generic [ref=e157]:
+              - generic [ref=e158]: Tamaño de la pregunta
+              - strong [ref=e159]: 20 px
+            - slider "Tamaño de la pregunta 20 px" [ref=e160]: "20"
+          - generic [ref=e161]:
+            - generic [ref=e162]:
+              - generic [ref=e163]: Tamaño de las respuestas
+              - strong [ref=e164]: 16 px
+            - slider "Tamaño de las respuestas 16 px" [ref=e165]: "16"
+          - generic [ref=e166]:
+            - generic [ref=e167]:
+              - generic [ref=e168]: Tamaño del texto del HUD
+              - strong [ref=e169]: 12 px
+            - slider "Tamaño del texto del HUD 12 px" [ref=e170]: "12"
+          - generic [ref=e171]:
+            - generic [ref=e172]:
+              - generic [ref=e173]: Tamaño de la barra de estado
+              - strong [ref=e174]: 14 px
+            - slider "Tamaño de la barra de estado 14 px" [ref=e175]: "14"
+          - generic [ref=e176]:
+            - generic [ref=e177]: Familia tipográfica
+            - group "Familia tipográfica" [ref=e178]:
+              - button "Sistema" [pressed] [ref=e179] [cursor=pointer]
+              - button "Mono" [ref=e180] [cursor=pointer]

@@ -1,0 +1,27 @@
+- generic [ref=f2e4]:
+  - banner [ref=f2e5]:
+    - heading "⚔️ BATALLA RPG" [level=1] [ref=f2e6]
+  - main [ref=f2e7]:
+    - generic [ref=f2e8]:
+      - generic [ref=f2e9]:
+        - generic [ref=f2e10]:
+          - heading "Práctica libre" [level=2] [ref=f2e11]
+          - paragraph [ref=f2e12]: Sin tiempo. Elige nivel y revisa explicaciones.
+        - button "Elegir" [ref=f2e13] [cursor=pointer]
+      - generic [ref=f2e14]:
+        - generic [ref=f2e15]:
+          - heading "Desafío diario" [level=2] [ref=f2e16]
+          - paragraph [ref=f2e17]: 10 preguntas con semilla fija por día.
+        - button "Elegir" [ref=f2e18] [cursor=pointer]
+      - generic [ref=f2e19]:
+        - generic [ref=f2e20]:
+          - heading "Contra bots" [level=2] [ref=f2e21]
+          - paragraph [ref=f2e22]: 2-3 oponentes IA con personalidades.
+        - button "Elegir" [ref=f2e23] [cursor=pointer]
+      - generic [ref=f2e24]:
+        - generic [ref=f2e25]:
+          - heading "Multijugador" [level=2] [ref=f2e26]
+          - paragraph [ref=f2e27]: Crea o únete a una sala con código.
+        - button "Elegir" [ref=f2e28] [cursor=pointer]
+  - button "Configuración general" [active] [ref=f2e29] [cursor=pointer]
+  - contentinfo [ref=f2e33]: Juego educativo de preguntas · Hecho con React + Socket.io

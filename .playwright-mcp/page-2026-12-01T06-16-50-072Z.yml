@@ -1,0 +1,73 @@
+- generic [ref=e4]:
+  - main [ref=e12]:
+    - generic [ref=e82]:
+      - generic [ref=e83]:
+        - generic [ref=e84]: Pregunta 1 de 18
+        - generic "Racha de respuestas correctas" [ref=e85]:
+          - generic [aria-hidden] [ref=e86]: 🔥
+          - text: Racha 0
+      - region "Zona de combate" [ref=e87]:
+        - img "Tu personaje" [ref=e89]
+        - img "Enemigo" [ref=e91]
+        - generic:
+          - generic [ref=e94]:
+            - generic [ref=e95]: Tú
+            - generic [ref=e96]: 100/100
+          - generic [ref=e101]:
+            - generic [ref=e102]: Asesino
+            - generic [ref=e103]: 100/100
+      - region "Pregunta" [ref=e107]:
+        - paragraph [ref=e108]: El enemigo pregunta
+        - heading "Mariana tenía 52 estampas y regaló 18. ¿Cuántas estampas le quedan?" [level=2] [ref=e110]
+      - region "Respuestas" [ref=e112]:
+        - generic [ref=e113]:
+          - button "1 30 estampas" [ref=e114] [cursor=pointer]:
+            - generic [ref=e115]: "1"
+            - generic [ref=e116]: 30 estampas
+          - button "2 36 estampas" [ref=e117] [cursor=pointer]:
+            - generic [ref=e118]: "2"
+            - generic [ref=e119]: 36 estampas
+          - button "3 44 estampas" [ref=e120] [cursor=pointer]:
+            - generic [ref=e121]: "3"
+            - generic [ref=e122]: 44 estampas
+          - button "4 34 estampas" [ref=e123] [cursor=pointer]:
+            - generic [ref=e124]: "4"
+            - generic [ref=e125]: 34 estampas
+      - region "Feedback" [ref=e127]:
+        - paragraph [ref=e128]: Aquí aparecerá la explicación y el botón para continuar cuando respondas.
+  - button "Configuración" [ref=e129] [cursor=pointer]
+  - dialog "Configuración" [ref=e133]:
+    - generic [ref=e134]:
+      - heading "Configuración" [level=2] [ref=e135]
+      - button "Cerrar configuración" [active] [ref=e136] [cursor=pointer]: ×
+    - generic [ref=e137]:
+      - tablist "Secciones de configuración" [ref=e138]:
+        - tab "Layout" [selected] [ref=e139] [cursor=pointer]
+        - tab "Datos" [ref=e140] [cursor=pointer]
+        - tab "Botones" [ref=e141] [cursor=pointer]
+        - tab "Texto" [ref=e142] [cursor=pointer]
+        - tab "Comportamiento" [ref=e143] [cursor=pointer]
+        - tab "Apariencia" [ref=e144] [cursor=pointer]
+      - tabpanel [ref=e145]:
+        - generic [ref=e146]:
+          - generic [ref=e147]:
+            - button "Personalizar" [ref=e148] [cursor=pointer]
+            - generic [ref=e149]:
+              - checkbox "Imanes" [checked] [ref=e150]
+              - text: Imanes
+          - generic [ref=e151]:
+            - generic [ref=e152]: Elemento seleccionado
+            - combobox "Elemento seleccionado" [ref=e153]:
+              - option "Seleccionar…" [selected]
+              - option "Estado (preguntas/racha)"
+              - option "Contenedor de batalla"
+              - option "Fondo"
+              - option "Sprite jugador"
+              - option "Sprite enemigo"
+              - option "HUD de vida"
+              - option "HUD jugador"
+              - option "HUD enemigo"
+              - option "Pregunta"
+              - option "Respuestas"
+              - option "Feedback"
+          - paragraph [ref=e154]: Activa Personalizar y arrastra los elementos en la pantalla de batalla. Los imanes alinean con los bordes de los demás elementos.

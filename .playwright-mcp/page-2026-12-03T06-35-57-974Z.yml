@@ -1,0 +1,33 @@
+- generic [ref=f13e4]:
+  - banner [ref=f13e14]:
+    - generic [ref=f13e15]:
+      - generic [aria-hidden] [ref=f13e16]: ⚔
+      - generic [ref=f13e17]: BATALLA RPG
+  - main [ref=f13e5]:
+    - button "Ayuda de navegación" [ref=f13e18] [cursor=pointer]: "?"
+    - generic [ref=f13e73]:
+      - generic [ref=f13e74]:
+        - heading "Nivel" [level=1] [ref=f13e75]
+        - paragraph [ref=f13e76]: Se eligen las preguntas por dificultad. Todas mezcla los tres bloques.
+      - generic [ref=f13e77]:
+        - button "Todas Mezcla de los tres niveles. Jugar" [ref=f13e78] [cursor=pointer]:
+          - generic [ref=f13e83]:
+            - text: Todas
+            - paragraph [ref=f13e84]: Mezcla de los tres niveles.
+          - generic [ref=f13e85]: Jugar
+        - button "Fácil Problemas directos de una operación. Jugar" [ref=f13e86] [cursor=pointer]:
+          - generic [ref=f13e91]:
+            - text: Fácil
+            - paragraph [ref=f13e92]: Problemas directos de una operación.
+          - generic [ref=f13e93]: Jugar
+        - button "Medio Operaciones combinadas. Jugar" [ref=f13e94] [cursor=pointer]:
+          - generic [ref=f13e99]:
+            - text: Medio
+            - paragraph [ref=f13e100]: Operaciones combinadas.
+          - generic [ref=f13e101]: Jugar
+        - button "Difícil Problemas de varios pasos. Jugar" [ref=f13e102] [cursor=pointer]:
+          - generic [ref=f13e107]:
+            - text: Difícil
+            - paragraph [ref=f13e108]: Problemas de varios pasos.
+          - generic [ref=f13e109]: Jugar
+  - contentinfo [ref=f13e56]: Juego educativo de preguntas · Hecho con React + Socket.io

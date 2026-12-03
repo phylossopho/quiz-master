@@ -1,0 +1,22 @@
+{
+  "title": "Historia universal",
+  "subject": "Historia",
+  "questions": [
+    {
+      "id": "h1",
+      "prompt": "¿En qué año llegó Cristóbal Colón a América?",
+      "correct": "1492",
+      "distractors": ["1482", "1502", "1512"],
+      "explanation": "Colón llegó en 1492.",
+      "level": "facil"
+    },
+    {
+      "id": "h2",
+      "prompt": "¿Qué civilización construyó Machu Picchu?",
+      "correct": "Inca",
+      "distractors": ["Maya", "Azteca", "Olmeca"],
+      "explanation": "Machu Picchu fue construida por los incas.",
+      "level": "medio"
+    }
+  ]
+}

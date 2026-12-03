@@ -1,0 +1,36 @@
+- generic [ref=f2e4]:
+  - main [ref=f2e7]:
+    - generic [ref=f2e73]:
+      - generic [ref=f2e74]:
+        - generic [ref=f2e75]: Pregunta 3 de 18
+        - generic "Racha de respuestas correctas" [ref=f2e76]:
+          - generic [aria-hidden] [ref=f2e77]: 🔥
+          - text: Racha 0
+      - region "Zona de combate" [ref=f2e78]:
+        - img "Tu personaje" [ref=f2e80]
+        - img "Enemigo" [ref=f2e82]
+        - generic:
+          - generic [ref=f2e85]:
+            - generic [ref=f2e86]: Tú
+            - generic [ref=f2e87]: 82/100
+          - generic [ref=f2e92]:
+            - generic [ref=f2e93]: Arquero
+            - generic [ref=f2e94]: 100/100
+      - region "Pregunta" [ref=f2e98]:
+        - paragraph [ref=f2e99]: El enemigo pregunta
+        - heading "En cada fila del salón hay 6 sillas. Si hay 8 filas, ¿cuántas sillas hay en total?" [level=2] [ref=f2e164]
+      - region "Respuestas" [ref=f2e103]:
+        - generic [ref=f2e104]:
+          - button "1 54 sillas" [ref=f2e165] [cursor=pointer]:
+            - generic [ref=f2e166]: "1"
+            - generic [ref=f2e167]: 54 sillas
+          - button "2 48 sillas" [ref=f2e168] [cursor=pointer]:
+            - generic [ref=f2e169]: "2"
+            - generic [ref=f2e170]: 48 sillas
+          - button "3 46 sillas" [ref=f2e171] [cursor=pointer]:
+            - generic [ref=f2e172]: "3"
+            - generic [ref=f2e173]: 46 sillas
+          - button "4 42 sillas" [ref=f2e174] [cursor=pointer]:
+            - generic [ref=f2e175]: "4"
+            - generic [ref=f2e176]: 42 sillas
+  - button "Configuración" [ref=f2e120] [cursor=pointer]

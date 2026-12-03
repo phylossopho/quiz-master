@@ -1,0 +1,18 @@
+- generic [ref=f4e4]:
+  - banner [ref=f4e14]:
+    - generic [ref=f4e15]:
+      - generic [aria-hidden] [ref=f4e16]: ⚔
+      - generic [ref=f4e17]: BATALLA RPG
+  - main [ref=f4e5]:
+    - button "Ayuda de navegación" [ref=f4e18] [cursor=pointer]: "?"
+    - generic [ref=f4e57]:
+      - generic [ref=f4e58]:
+        - heading "Test" [level=1] [ref=f4e59]
+        - paragraph [ref=f4e60]: Elige el banco de preguntas para esta partida. Después podrás escoger el nivel.
+      - button "Banco general Preguntas integradas del juego, sin un test importado. Elegir" [pressed] [ref=f4e62] [cursor=pointer]:
+        - generic [ref=f4e67]:
+          - heading "Banco general" [level=2] [ref=f4e68]
+          - paragraph [ref=f4e69]: Preguntas integradas del juego, sin un test importado.
+        - generic [ref=f4e70]: Elegir
+      - paragraph [ref=f4e72]: No hay tests importados con preguntas válidas. Puedes usar el banco general o importar un test desde la biblioteca.
+  - contentinfo [ref=f4e56]: Juego educativo de preguntas · Hecho con React + Socket.io

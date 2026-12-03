@@ -1,0 +1,11 @@
+{
+  "titulo": "Test incompleto fixture",
+  "materia": "Historia",
+  "preguntas": [
+    {
+      "id": "bad-1",
+      "pregunta": "¿Pregunta sin respuesta?",
+      "respuestas_incorrectas": ["Una", "Dos"]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+- generic [ref=f2e4]:
+  - banner [ref=f2e5]:
+    - heading "⚔️ BATALLA RPG" [level=1] [ref=f2e6]
+  - main [ref=f2e7]:
+    - generic [ref=f2e8]:
+      - generic [ref=f2e9]:
+        - generic [ref=f2e10]:
+          - heading "Práctica libre" [level=2] [ref=f2e11]
+          - paragraph [ref=f2e12]: Sin tiempo. Elige nivel y revisa explicaciones.
+        - button "Elegir" [ref=f2e13] [cursor=pointer]
+      - generic [ref=f2e14]:
+        - generic [ref=f2e15]:
+          - heading "Desafío diario" [level=2] [ref=f2e16]
+          - paragraph [ref=f2e17]: 10 preguntas con semilla fija por día.
+        - button "Elegir" [ref=f2e18] [cursor=pointer]
+      - generic [ref=f2e19]:
+        - generic [ref=f2e20]:
+          - heading "Contra bots" [level=2] [ref=f2e21]
+          - paragraph [ref=f2e22]: 2-3 oponentes IA con personalidades.
+        - button "Elegir" [ref=f2e23] [cursor=pointer]
+      - generic [ref=f2e24]:
+        - generic [ref=f2e25]:
+          - heading "Multijugador" [level=2] [ref=f2e26]
+          - paragraph [ref=f2e27]: Crea o únete a una sala con código.
+        - button "Elegir" [ref=f2e28] [cursor=pointer]
+  - button "Configuración general" [ref=f2e29] [cursor=pointer]
+  - dialog "Configuración general" [ref=f2e34]:
+    - generic [ref=f2e35]:
+      - heading "Configuración general" [level=2] [ref=f2e36]
+      - button "Cerrar configuración" [active] [ref=f2e37] [cursor=pointer]: ×
+    - generic [ref=f2e38]:
+      - tablist "Secciones de configuración general" [ref=f2e39]:
+        - tab "Tema" [selected] [ref=f2e40] [cursor=pointer]
+        - tab "Texto" [ref=f2e41] [cursor=pointer]
+        - tab "Sonidos" [ref=f2e42] [cursor=pointer]
+        - tab "Animaciones" [ref=f2e43] [cursor=pointer]
+      - tabpanel [ref=f2e44]:
+        - generic [ref=f2e45]:
+          - generic [ref=f2e46]: Tema
+          - group "Selector de tema" [ref=f2e47]:
+            - button "☀️ Light" [pressed] [ref=f2e48] [cursor=pointer]
+            - button "🌑 Dark" [ref=f2e49] [cursor=pointer]
+            - button "☀️⚡ Light HC" [ref=f2e50] [cursor=pointer]
+            - button "🌑⚡ Dark HC" [ref=f2e51] [cursor=pointer]
+  - contentinfo [ref=f2e33]: Juego educativo de preguntas · Hecho con React + Socket.io

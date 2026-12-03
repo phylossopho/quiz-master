@@ -1,0 +1,23 @@
+[TEST] Álgebra básica
+[MATERIA] Matemáticas
+[N3] Problemas fáciles
+[P] ¿Cuánto es 2 + 2?
+[OK] 4
+[R] 3
+[R] 5
+[R] 22
+[EXPLICA] La suma de 2 y 2 es 4.
+[N3] Problemas intermedias
+[P] ¿Cuánto es 3 x 4?
+[OK] 12
+[R] 7
+[R] 34
+[R] 43
+[EXPLICA] 3 por 4 es 12.
+[N3] Problemas difíciles
+[P] ¿Cuánto es 12 / 3 + 2?
+[OK] 6
+[R] 4
+[R] 8
+[R] 14
+[EXPLICA] 12 entre 3 es 4, más 2 es 6.

@@ -1,0 +1,9 @@
+- main [ref=f9e5]:
+  - region "BATALLA RPG" [ref=f9e6]:
+    - generic [ref=f9e7]:
+      - generic [ref=f9e8]: Educativo · Multijugador · Sin prisa
+      - heading "BATALLA RPG" [level=1] [ref=f9e9]
+      - paragraph [ref=f9e10]: Responde, aprende y derrota a tu rival. Cada acierto es un golpe; cada error, una oportunidad.
+      - generic [ref=f9e11]:
+        - button "Entrar al juego" [ref=f9e12] [cursor=pointer]
+        - generic [ref=f9e13]: Práctica libre y salas con código

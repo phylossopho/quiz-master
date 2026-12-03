@@ -145,6 +145,22 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+@keyframes arcade-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.arcade-blink {
+  animation: arcade-blink 1.2s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade-blink {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 .mode-grid,
 .level-grid,
 .character-grid {
