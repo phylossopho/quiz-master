@@ -7,8 +7,9 @@ Aplicación educativa para practicar preguntas de opción múltiple en modo indi
 - **Práctica:** elegir el banco de preguntas, seleccionar dificultad y jugar una partida de 18 preguntas.
 - **Biblioteca:** importar tests TXT o JSON, revisar preguntas, editar tests y exportarlos.
 - **Multijugador:** crear o unirse a una sala con código de cuatro caracteres. Cada jugador asigna su propio test.
-- **Duelo por turnos:** quien ataca elige una pregunta de una oferta aleatoria de cuatro; el rival responde. Una respuesta incorrecta daña al defensor y una correcta provoca un contraataque al atacante. Los turnos alternan hasta que un jugador llega a cero HP.
-- **Inicio aleatorio:** el servidor sortea quién ataca primero; la animación dura 2 segundos.
+- **Duelo por turnos:** quien ataca elige una pregunta de una oferta aleatoria de cuatro; el rival responde. Una respuesta incorrecta daña al defensor y una correcta provoca un contraataque al atacante. El servidor resuelve el daño y cambia el turno de inmediato, sin pedir confirmación ni detenerse a mostrar si la respuesta fue correcta.
+- **Inicio aleatorio:** el servidor sortea quién ataca primero; la animación dura 1,3 segundos. Mientras corre, cada dispositivo precarga las preguntas y opciones que podría recibir.
+- **Respuesta rápida:** Socket.IO intenta WebSocket primero y conserva long-polling como respaldo. La pregunta elegida se identifica con un mensaje pequeño; las opciones y el sonido de acierto se preparan por adelantado. Solo el dispositivo de quien acertó reproduce ese sonido.
 - **Personalización:** cuatro temas (claro, oscuro y sus variantes de alto contraste), fuente, tamaños, densidad de controles, sonidos, animaciones, navegación y layout de batalla.
 - **Respaldo:** desde Configuración general → Datos se exportan o restauran el layout compartido por Práctica y Multijugador, el tema, las preferencias y los tests. Los tests se combinan por ID al importar.
 - **PWA:** el cliente puede instalarse como aplicación. La práctica puede usar el banco incluido; una partida multijugador requiere que el servidor esté activo y que los jugadores puedan conectarse a él.
@@ -24,7 +25,9 @@ Se necesita Node.js y npm.
 
 El comando inicia Vite y el servidor Socket.IO. Vite abre la app en http://localhost:3000; el servidor usa http://localhost:3001. En desarrollo, Vite redirige las solicitudes /api y /socket.io al servidor.
 
-Para probar desde otro dispositivo de la misma red, abre en ese dispositivo la dirección de red que anuncia Vite. El equipo que ejecuta el proyecto debe permanecer encendido y permitir las conexiones del firewall.
+En Windows también puedes iniciar `iniciar.cmd`. Mantiene abierta la terminal con los logs del servidor, muestra las IP detectadas y abre el navegador. Para jugar desde otros dispositivos, abre en cada uno la dirección LAN anunciada, por ejemplo `http://192.168.1.20:3000`. El puerto 3001 es interno para Socket.IO y no se introduce en el navegador.
+
+Todos los dispositivos deben alcanzar la computadora que ejecuta el servidor por la misma red. Mantén esa computadora encendida y permite Node.js en el firewall. Una red de invitados o el aislamiento de clientes del punto de acceso puede bloquear la comunicación aunque los dispositivos estén cerca.
 
 ## Scripts npm
 
@@ -39,6 +42,7 @@ Para probar desde otro dispositivo de la misma red, abre en ese dispositivo la d
 | npm run test:unit | Pruebas unitarias de parser y lógica auxiliar |
 | npm run test:a11y | Prueba de accesibilidad de la pantalla inicial con axe-core |
 | npx playwright test tests/ui-consistency.spec.ts | Pruebas de temas y lobby responsivo |
+| npx playwright test tests/multiplayer-flow.spec.ts | Duelo completo con dos sesiones, WebSocket, precarga, respuesta rápida y sonido |
 | npm run test:lighthouse | Auditoría Lighthouse CI |
 | npm run lint | Ejecuta ESLint |
 | npm run typecheck | Ejecuta TypeScript sin emitir archivos |
@@ -50,7 +54,7 @@ Playwright está configurado para usar Chrome y, si no existe un servidor en los
     npm run build
     npm start
 
-El build genera el cliente en dist/ y el servidor compilado en dist-server/; el servidor sirve el cliente y atiende Socket.IO en el puerto 3001. El archivo BATALLA-RPG-REFRESH.cmd borra carpetas de build y cachés antes de compilar. BATALLA-RPG.cmd inicia el modo desarrollo.
+El build genera el cliente en dist/ y el servidor compilado en dist-server/; el servidor sirve el cliente y atiende Socket.IO en el puerto 3001. El archivo BATALLA-RPG-REFRESH.cmd borra carpetas de build y cachés antes de compilar. BATALLA-RPG.cmd inicia el modo desarrollo en segundo plano; `iniciar.cmd` es el lanzador de desarrollo recomendado cuando quieres consultar sus logs en una terminal abierta.
 
 ## Tests y preguntas
 

@@ -52,4 +52,5 @@ Los estilos de alto contraste de tarjetas están al final de modern.css. Si agre
 - npm run build valida la compilación del cliente y servidor.
 - npm run test:a11y revisa la pantalla inicial.
 - npx playwright test tests/ui-consistency.spec.ts revisa los cuatro temas y el lobby en móvil/escritorio.
+- npx playwright test tests/multiplayer-flow.spec.ts recorre una ronda del duelo y valida que el escenario siga visible durante el cambio de turno.
 - npm run test:unit verifica parser y lógica auxiliar.

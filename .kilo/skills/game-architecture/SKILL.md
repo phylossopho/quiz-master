@@ -23,10 +23,12 @@ Las pantallas se seleccionan con el estado screen; no hay router de URL. El fluj
 
 1. Un anfitrión crea una sala; el rival se une con el código de cuatro caracteres.
 2. Cada jugador asigna su propio TestSet; el anfitrión inicia la partida con una cantidad de preguntas entre 15 y 30.
-3. El servidor sortea el primer atacante; el cliente muestra una animación de 2 segundos.
+3. El servidor sortea el primer atacante; el cliente muestra una animación de 1,3 segundos. Durante ella, cada cliente precarga las preguntas y opciones que puede recibir y el sonido de acierto.
 4. En fase select, el atacante elige una pregunta de una oferta aleatoria de hasta cuatro preguntas de su test.
 5. En fase answer, el otro jugador responde. Si falla, recibe daño; si acierta, contraataca y daña al atacante.
-6. Tras responder, el servidor reproduce el efecto del combate y pasa el turno automaticamente. La partida termina cuando alguien llega a 0 HP.
+6. Tras responder, el servidor calcula el daño y cambia el turno en la misma operación. No hay confirmación manual ni espera para mostrar texto de correcto/incorrecto; la animación visual del golpe corre mientras ya puede continuar el siguiente turno. Solo quien acertó escucha el sonido de acierto.
+
+La comunicación intenta WebSocket primero y conserva long-polling como respaldo. Las preguntas posibles del rival y sus opciones se precargan al inicio del duelo; al seleccionar, Socket.IO envía el ID de la pregunta junto con un snapshot pequeño de sala, sin retransmitir los tests completos. Los previews que llegan al cliente no incluyen la respuesta correcta.
 
 RoomPhase en src/types/room.ts distingue select y answer. Las reglas del servidor están separadas en server/rooms. La mecánica de combate está diseñada como duelo entre dos jugadores, aunque GAME_MAX_PLAYERS define el máximo de conexiones aceptadas por sala.
 
@@ -56,7 +58,7 @@ Las pantallas actuales importan CharacterCoverFlow desde src/components/game/cha
 - src/hooks/useGame.ts y src/hooks/useMultiplayer.ts: acceso a los modos.
 - src/hooks/actions/: transición de modo, selección y arranque.
 - src/hooks/useRoomEvents.ts: eventos recibidos de Socket.IO.
-- server/realtime/socketHandlers.ts: registro de eventos del servidor.
+- server/realtime/socketHandlers.ts: registro de eventos, previews de tests y snapshots de sala para Socket.IO.
 - server/rooms/: creación, inicio, ataque, respuesta, cambio de turno y fin.
 - src/lib/combat/: HP, daño y número de opciones por ataque.
 - src/components/game/config/: configuración de batalla y editor de layout.
@@ -70,5 +72,6 @@ Las pantallas actuales importan CharacterCoverFlow desde src/components/game/cha
 - npm run test:unit ejecuta pruebas unitarias.
 - npm run test:a11y ejecuta la auditoría axe de la pantalla inicial.
 - npx playwright test tests/ui-consistency.spec.ts cubre temas y lobby adaptable.
+- npx playwright test tests/multiplayer-flow.spec.ts cubre una ronda con dos sesiones, WebSocket, precarga, cambio inmediato de turno y sonido solo para quien acierta.
 
-Estado de la última revisión local: build, unit, a11y y ui-consistency pasaron. npm run typecheck aún reporta tres errores en tests/e2e-multi.spec.ts: import path sin uso y dos parámetros page sin tipo.
+La prueba de flujo multijugador se ejecuta con Playwright Test y usa dos contextos de navegador independientes. El flujo de lobby, selección de pregunta y respuesta está cubierto en tests/multiplayer-flow.spec.ts.

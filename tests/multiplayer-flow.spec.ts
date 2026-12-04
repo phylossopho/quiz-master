@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
+import path from 'node:path';
 
-const TEST_FILE = 'C:\\Users\\Jorge\\Downloads\\BATALLA RPG\\Aritmetica_basica_v3.txt';
+const TEST_FILE = path.resolve('Aritmetica_basica_v3.txt');
 
 async function enterMenu(page: Page) {
   await page.goto('/');

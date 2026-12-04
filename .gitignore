@@ -31,6 +31,8 @@ pnpm-debug.log*
 # Testing
 test-results/
 playwright-report/
+# Local Playwright MCP traces, logs, captures and page snapshots
+.playwright-mcp/
 coverage/
 .nyc_output/
 .lhci/
