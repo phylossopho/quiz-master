@@ -139,7 +139,10 @@
   transform: translateX(-50%);
   margin: 0;
   color: var(--muted-fg);
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  width: 66vw;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 2.8vw !important;
   line-height: 1.6;
   font-weight: 700;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -151,7 +154,7 @@
 }
 
 .arcade-blink {
-  animation: arcade-blink 3.6s step-end infinite;
+  animation: arcade-blink 1.2s step-end infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -226,9 +229,6 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-  display: grid;
-  gap: 1rem;
 }
 
 .mode-grid {
@@ -1263,7 +1263,7 @@ select option {
   margin: 0;
   color: var(--fg);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 2rem;
+  font-size: 21vh !important;
   font-weight: 850;
   letter-spacing: 0.16em;
 }
@@ -1829,4 +1829,110 @@ kbd {
 
 .confirm-modal__actions .btn-modern {
   min-width: 120px;
+}
+@media (max-width: 480px) { .character-coverflow { width: 100% !important; } .coverflow__stage { min-height: 200px !important; } .coverflow__card { width: 150px !important; height: 190px !important; margin-left: -75px !important; margin-top: -95px !important; } .coverflow__image { width: 100% !important; height: 100% !important; object-fit: cover !important; } }
+
+@media (max-width: 480px) { .character-coverflow { display: flex !important; justify-content: center !important; align-items: center !important; margin: 0 auto !important; } }
+
+@media (max-width: 480px) { .coverflow__stage { width: 100% !important; min-width: 0 !important; margin: 0 !important; position: relative !important; overflow: hidden !important; } }
+
+@media (max-width: 480px) { .character-coverflow { overflow: hidden !important; width: 100% !important; max-width: 100% !important; } .coverflow__nav--prev { left: 0 !important; } .coverflow__nav--next { right: 0 !important; } }
+
+@media (max-width: 480px) { .coverflow__stage { min-height: 210px !important; max-height: 215px !important; margin: 0.25rem 0 !important; } .character-coverflow { margin-top: 0.25rem !important; margin-bottom: 0.25rem !important; } }
+
+/* UI consistente del lobby */
+.multiplayer-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.multiplayer-action-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  background: var(--card-glass);
+}
+
+.multiplayer-action-card__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.multiplayer-action-card__field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--muted-fg);
+}
+
+.multiplayer-action-card__field input {
+  color: var(--fg);
+}
+
+.multiplayer-action-card button {
+  min-height: 44px;
+}
+
+.level-card__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--accent);
+  fill: currentColor;
+}
+
+@media (max-width: 640px) {
+  .multiplayer-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Los temas de alto contraste reemplazan las paletas decorativas de las tarjetas. */
+html[data-theme='light-hc'] .mode-card,
+html[data-theme='dark-hc'] .mode-card,
+html[data-theme='light-hc'] .level-card,
+html[data-theme='dark-hc'] .level-card,
+html[data-theme='light-hc'] .test-card,
+html[data-theme='dark-hc'] .test-card {
+  border: 2px solid var(--border);
+  background: var(--card) !important;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme='light-hc'] .mode-card::before,
+html[data-theme='dark-hc'] .mode-card::before,
+html[data-theme='light-hc'] .mode-card::after,
+html[data-theme='dark-hc'] .mode-card::after,
+html[data-theme='light-hc'] .test-card::before,
+html[data-theme='dark-hc'] .test-card::before {
+  display: none;
+}
+
+html[data-theme='light-hc'] .mode-card__icon,
+html[data-theme='dark-hc'] .mode-card__icon {
+  border: 2px solid var(--fg);
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--bg);
+}
+
+html[data-theme='light-hc'] .mode-card__hint,
+html[data-theme='light-hc'] .level-card__hint,
+html[data-theme='dark-hc'] .mode-card__hint,
+html[data-theme='dark-hc'] .level-card__hint {
+  color: var(--accent);
+}
+
+html[data-theme='light-hc'] .level-card__icon svg,
+html[data-theme='dark-hc'] .level-card__icon svg {
+  color: var(--fg);
 }

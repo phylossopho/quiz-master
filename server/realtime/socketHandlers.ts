@@ -76,10 +76,10 @@ export function registerSocketHandlers(io: Server): void {
       }
     });
 
-    socket.on('room:start', () => {
+    socket.on('room:start', (payload?: { questionCount?: number }) => {
       try {
         const code = socket.data.roomCode as string;
-        const room = startGame(code, socket.id);
+        const room = startGame(code, socket.id, payload?.questionCount);
         emitToRoom(io, code, 'room:started', room);
       } catch (error) {
         fail(socket, error);
@@ -95,12 +95,13 @@ export function registerSocketHandlers(io: Server): void {
         } else {
           // Notify the attacker that the defender answered
           const room = result.room;
-          const attacker = room.turn;
-          io.to(attacker).emit('room:answered', {
+          emitToRoom(io, code, 'room:answered', {
             room,
             correct: result.correct,
             correctOption: result.correctOption,
-            explanation: result.explanation
+            explanation: result.explanation,
+            option: result.option,
+            question: result.question
           });
           // Notify everyone of the update
           emitToRoom(io, code, 'room:update', room);

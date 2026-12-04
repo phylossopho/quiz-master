@@ -35,8 +35,11 @@ coverage/
 .nyc_output/
 .lhci/
 
-# Kilo/Tools
-.kilo/
+# Kilo project notes and plugin sources are versioned; keep machine-specific
+# runtime configuration and installed dependencies local.
+.kilo/kilo.json
+.kilo/node_modules/
+.kilo/agent-manager.json
 .mcp.json
 
 # OS

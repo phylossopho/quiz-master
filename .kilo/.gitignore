@@ -1,0 +1,6 @@
+# Installed dependencies and machine-local Kilo runtime data.
+node_modules/
+agent-manager.json
+*.log
+.env
+.env.*

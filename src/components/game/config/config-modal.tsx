@@ -2,16 +2,14 @@ import { useState } from 'react';
 import { Modal } from '../../ui/modal';
 import { Button } from '../../ui/button';
 import { LayoutTab } from './tabs/layout-tab';
-import { DataTab } from './tabs/data-tab';
 import { ButtonsTab } from './tabs/buttons-tab';
 import { TextTab } from './tabs/text-tab';
 import { BehaviorTab } from './tabs/behavior-tab';
 
-type TabId = 'layout' | 'data' | 'buttons' | 'text' | 'behavior';
+type TabId = 'layout' | 'buttons' | 'text' | 'behavior';
 
 const TABS: Array<{ id: TabId; label: string }> = [
   { id: 'layout', label: 'Layout' },
-  { id: 'data', label: 'Datos' },
   { id: 'buttons', label: 'Botones' },
   { id: 'text', label: 'Texto' },
   { id: 'behavior', label: 'Comportamiento' }
@@ -43,7 +41,6 @@ export function ConfigModal({ open, onClose }: Props) {
 
       <div role="tabpanel" className="min-h-[120px]">
         {tab === 'layout' && <LayoutTab />}
-        {tab === 'data' && <DataTab />}
         {tab === 'buttons' && <ButtonsTab />}
         {tab === 'text' && <TextTab />}
         {tab === 'behavior' && <BehaviorTab />}

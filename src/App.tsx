@@ -9,6 +9,7 @@ import { LevelScreen } from './components/game/screens/level-screen';
 import { CharacterScreen } from './components/game/screens/character-screen';
 import { LobbyScreen } from './components/game/screens/lobby-screen';
 import { GameScreen } from './components/game/screens/game-screen';
+import { FirstAttackAnimation } from './components/game/first-attack-animation';
 import { ResultsScreen } from './components/game/screens/results-screen';
 import { GeneralConfigFab } from './components/game/general-config/general-config-fab';
 import { GeneralConfigModal } from './components/game/general-config/general-config-modal';
@@ -34,7 +35,7 @@ export default function App() {
   const {
     state, question, isMulti, myId, me, opponent,
     enemyAvatar, backgroundIndex, playerHp, enemyHp,
-    correct, playerState, enemyState
+    correct, playerState, enemyState, isAttacker
   } = useBattleView();
   const {
     screen, level, avatar, room, playerId, players,
@@ -54,6 +55,7 @@ export default function App() {
   const [helpOpen, setHelpOpen] = useState(false);
   const [exitConfirmOpen, setExitConfirmOpen] = useState(false);
   const [pendingExit, setPendingExit] = useState(false);
+  const [firstTurnAnimationRoom, setFirstTurnAnimationRoom] = useState<string | null>(null);
   const correctSoundRef = useRef(false);
   const victorySoundRef = useRef(false);
 
@@ -64,6 +66,20 @@ export default function App() {
   const outcome: 'victory' | 'defeat' =
     playerHp <= 0 ? 'defeat' : enemyHp <= 0 ? 'victory' : playerHp >= enemyHp ? 'victory' : 'defeat';
   const resultAvatar = me?.avatar ?? avatar;
+  const showFirstTurnAnimation =
+    screen === 'game' && isMulti && room !== null && room.current === 0 && firstTurnAnimationRoom !== room.code;
+  const firstAttackerName = room?.players.find((player) => player.id === room.turn)?.name ?? '';
+  const firstTurnRoomCode = room?.code;
+
+  useEffect(() => {
+    if (screen !== 'game' || !isMulti || room?.current !== 0) {
+      setFirstTurnAnimationRoom(null);
+    }
+  }, [isMulti, room?.current, screen]);
+
+  const finishFirstTurnAnimation = useCallback(() => {
+    if (firstTurnRoomCode) setFirstTurnAnimationRoom(firstTurnRoomCode);
+  }, [firstTurnRoomCode]);
 
   const requestExit = useCallback(() => {
     if (screen === 'game') {
@@ -222,6 +238,12 @@ export default function App() {
             />
           )}
 
+          {screen === 'game' && !question && (
+            <div className="flex items-center justify-center h-full">
+              <p className="section-subtitle">Esperando ataque del rival…</p>
+            </div>
+          )}
+
           {screen === 'game' && question && (
             <GameScreen
               question={question}
@@ -240,10 +262,14 @@ export default function App() {
               playerHp={playerHp}
               enemyHp={enemyHp}
               playerName={me?.name ?? 'Tú'}
-              enemyName={enemyName}
-              onAnswer={handleAnswer}
-              onNext={handleNext}
-              onExit={requestExit}
+               enemyName={enemyName}
+               onAnswer={handleAnswer}
+               onNext={handleNext}
+               onExit={requestExit}
+               isAttacker={isAttacker}
+               attackQuestions={isAttacker ? questions : undefined}
+               onSelectAttack={isAttacker ? game.selectQuestionMulti : undefined}
+               inputLocked={showFirstTurnAnimation}
             />
           )}
 
@@ -259,12 +285,21 @@ export default function App() {
           )}
         </ScreenTransition>
 
+        {showFirstTurnAnimation && room && (
+          <FirstAttackAnimation
+            key={room.code}
+            playerNames={[room.players[0]?.name ?? 'Jugador 1', room.players[1]?.name ?? 'Jugador 2']}
+            firstAttackerName={firstAttackerName}
+            onComplete={finishFirstTurnAnimation}
+          />
+        )}
+
         {settings.showNavigationButtons && screen !== 'welcome' && (
           <NavigationBar
             onBack={goBack}
             onNext={handleNext}
             onExit={goExit}
-            showNext={screen === 'game' && revealed}
+            showNext={screen === 'game' && revealed && !isMulti}
             showExit={screen === 'game'}
           />
         )}

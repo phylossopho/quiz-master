@@ -1,4 +1,6 @@
 import type { Room } from '../../src/types/room';
+import { ATTACK_CHOICES_PER_TURN } from '../../src/lib/combat';
+import { pickQuestions } from '../questions/pickQuestions';
 import { rooms } from './roomStore';
 
 export function nextRound(code: string, playerId: string): Room {
@@ -6,16 +8,18 @@ export function nextRound(code: string, playerId: string): Room {
   if (!room) throw new Error('Sala no encontrada');
   if (room.status === 'finished') return room;
   if (room.turn !== playerId) throw new Error('No es tu turno');
+  if (room.phase !== 'answer' || !room.answered) {
+    throw new Error('La pregunta debe responderse antes de continuar');
+  }
 
-  // Check if any player has questions left
-  const attackerQueue = room.queues[playerId];
-  const hasQuestions = attackerQueue && attackerQueue.length > 0;
-
-  if (!hasQuestions) {
-    // No more questions → finish by highest HP
-    room.status = 'finished';
-    room.finishedBy = 'questions';
-    return room;
+  // Draw a fresh offer if fewer than four questions remain.
+  const attackerQueue = room.queues[playerId] ?? [];
+  if (attackerQueue.length < ATTACK_CHOICES_PER_TURN) {
+    const pool = room.assignments[playerId]?.questions ?? [];
+    if (pool.length < ATTACK_CHOICES_PER_TURN) {
+      throw new Error(`El test debe tener al menos ${ATTACK_CHOICES_PER_TURN} preguntas`);
+    }
+    room.queues[playerId] = pickQuestions(pool, Math.min(30, pool.length));
   }
 
   // Swap turn

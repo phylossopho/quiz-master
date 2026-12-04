@@ -18,7 +18,11 @@ export function createRoom(hostId: string, name: string, avatar: ClassId): Room 
     status: 'lobby',
     backgroundIndex: 1,
     assignments: {},
-    queues: {}
+    queues: {},
+    turn: hostId,
+    phase: 'select',
+    selectedQuestion: null,
+    answered: false
   };
   rooms.set(code, room);
   return room;

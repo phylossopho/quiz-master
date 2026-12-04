@@ -2,10 +2,10 @@ import { useTheme, setTheme, type Theme } from '../../store/themeStore';
 import { Button } from '../ui/button';
 
 const options: Array<{ id: Theme; label: string }> = [
-  { id: 'light', label: '☀️ Light' },
-  { id: 'dark', label: '🌑 Dark' },
-  { id: 'light-hc', label: '☀️⚡ Light HC' },
-  { id: 'dark-hc', label: '🌑⚡ Dark HC' }
+  { id: 'light', label: 'Claro' },
+  { id: 'dark', label: 'Oscuro' },
+  { id: 'light-hc', label: 'Claro · alto contraste' },
+  { id: 'dark-hc', label: 'Oscuro · alto contraste' }
 ];
 
 export function ThemeSelector() {

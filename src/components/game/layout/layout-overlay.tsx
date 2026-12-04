@@ -40,7 +40,15 @@ export function LayoutOverlay({ containerRef, selected, elements, snap, updateEl
       <div
         data-testid="layout-selection"
         className="pointer-events-auto absolute border-2 border-accent"
-        style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height }}
+        style={{
+          left: rect.left,
+          top: rect.top,
+          width: rect.width,
+          height: rect.height,
+          touchAction: 'none',
+          userSelect: 'none',
+          WebkitUserSelect: 'none'
+        }}
       >
         <div
           className="absolute inset-0 cursor-move"

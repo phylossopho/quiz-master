@@ -6,5 +6,11 @@ export function pickQuestions(
   count: number,
   rng: () => number = Math.random
 ): Question[] {
-  return shuffle(pool, rng).slice(0, Math.min(count, pool.length));
+  if (pool.length === 0) return [];
+  const out: Question[] = [];
+  const shuffled = shuffle(pool, rng);
+  for (let i = 0; i < count; i++) {
+    out.push(shuffled[i % shuffled.length]);
+  }
+  return out;
 }

@@ -10,6 +10,7 @@ import { BattleStage } from '../battle-stage';
 import { QuestionSection } from '../question-section';
 import { AnswersSection } from '../answers-section';
 import { FeedbackSection } from '../feedback-section';
+import { AttackSelectPanel } from '../attack-select-panel';
 import { StreakCounter } from '../streak-counter';
 import { ConfigFab } from '../config/config-fab';
 import { ConfigModal } from '../config/config-modal';
@@ -35,20 +36,26 @@ interface Props {
   onAnswer: (option: string) => void;
   onNext: () => void;
   onExit: () => void;
+  isAttacker?: boolean;
+  attackQuestions?: any[];
+  onSelectAttack?: (index: number) => void;
+  inputLocked?: boolean;
 }
 
 export function GameScreen({
   question, options, selected, revealed, correct, index, total, settings,
   playerAvatar, enemyAvatar, playerState, enemyState, backgroundIndex,
-  playerHp, enemyHp, playerName, enemyName, onAnswer, onNext, onExit
+  playerHp, enemyHp, playerName, enemyName, onAnswer, onNext, onExit,
+  isAttacker, attackQuestions, onSelectAttack, inputLocked = false
 }: Props) {
   const [configOpen, setConfigOpen] = useState(false);
-  const showFeedback = !settings.autoAdvance && (!revealed || correct);
+  const isMulti = typeof isAttacker === 'boolean';
+  const showFeedback = isMulti ? revealed : !settings.autoAdvance && (!revealed || correct);
 
   useAutoAdvance(onNext);
 
   useKeyboard((key, event) => {
-    if (configOpen) return;
+    if (configOpen || inputLocked) return;
     const target = document.activeElement;
     if (
       target instanceof HTMLElement &&
@@ -104,24 +111,32 @@ export function GameScreen({
           playerName={playerName}
           enemyName={enemyName}
         />
-        <QuestionSection question={question} layoutId="question" />
-        <div data-lay="answers">
-          <AnswersSection
-            question={question}
-            options={options}
-            selected={selected}
-            revealed={revealed}
-            onSelect={onAnswer}
-          />
-        </div>
+        {(!isAttacker || revealed) && <QuestionSection question={question} layoutId="question" />}
+        {isAttacker && !revealed && attackQuestions && onSelectAttack && (
+          <AttackSelectPanel questions={attackQuestions} onSelect={onSelectAttack} />
+        )}
+        {!isAttacker && !revealed && (
+          <div data-lay="answers">
+            <AnswersSection
+              question={question}
+              options={options}
+              selected={selected}
+              revealed={revealed}
+              onSelect={onAnswer}
+            />
+          </div>
+        )}
         {showFeedback && (
           <div data-lay="feedback">
             <FeedbackSection
               revealed={revealed}
               correct={correct}
               explanation={question.explanation}
-              isLast={index + 1 >= total}
+              isLast={!isMulti && index + 1 >= total}
               onNext={onNext}
+              allowContinue={!isMulti || isAttacker}
+              nextLabel={isMulti ? 'Pasar turno' : undefined}
+              waitingText={isMulti && !isAttacker ? 'Esperando el siguiente turno…' : undefined}
             />
           </div>
         )}

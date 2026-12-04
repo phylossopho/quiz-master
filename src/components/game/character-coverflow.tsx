@@ -155,23 +155,25 @@ export function CharacterCoverFlow({ value, onChange, onCenterClick }: Props) {
                 left: '50%',
                 top: '54%',
                 margin: 0,
+                marginLeft: -110,
+                marginTop: -150,
                 zIndex,
                 backgroundColor: '#0f172a',
                 transformOrigin: 'center center',
                 pointerEvents: 'auto',
                 cursor: 'pointer',
-              } as React.CSSProperties}
+              } as any}
               animate={
                 reduced
                   ? {
-                      x: `calc(-50% + ${x}px)`,
-                      y: '-50%',
+                    x,
+                    y: 0,
                       scale,
                       opacity,
                     }
                   : {
-                      x: `calc(-50% + ${x}px)`,
-                      y: '-50%',
+                    x,
+                    y: 0,
                       rotateY,
                       scale,
                       opacity,

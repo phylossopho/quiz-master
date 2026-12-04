@@ -5,6 +5,7 @@ import {
   loadTests,
   normalizeTestSet,
   parseTestFile,
+  saveTests,
   upsertTest
 } from '../../lib/tests';
 import type { GameStore } from '../gameStore';
@@ -13,6 +14,7 @@ export interface TestSlice {
   tests: TestSet[];
   activeTestId: string | null;
   importTest: (file: File) => Promise<TestSet>;
+  mergeTests: (incoming: TestSet[]) => void;
   updateTest: (test: TestSet) => void;
   removeTest: (id: string) => void;
   setActiveTest: (id: string | null) => void;
@@ -20,7 +22,7 @@ export interface TestSlice {
 
 const initial = loadTests();
 
-export const createTestSlice: StateCreator<GameStore, [], [], TestSlice> = (set) => ({
+export const createTestSlice: StateCreator<GameStore, [], [], TestSlice> = (set, get) => ({
   tests: initial,
   activeTestId: null,
   importTest: async (file) => {
@@ -40,6 +42,13 @@ export const createTestSlice: StateCreator<GameStore, [], [], TestSlice> = (set)
     const tests = upsertTest(test);
     set({ tests });
     return test;
+  },
+  mergeTests: (incoming) => {
+    const merged = new Map(get().tests.map((test) => [test.id, test]));
+    incoming.forEach((test) => merged.set(test.id, test));
+    const tests = Array.from(merged.values());
+    saveTests(tests);
+    set({ tests });
   },
   updateTest: (test) => {
     const updated = normalizeTestSet({

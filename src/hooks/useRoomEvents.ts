@@ -40,18 +40,35 @@ export function useRoomEvents(onError: (message: string | null) => void) {
 
     const onStarted = (room: Room) => {
       applyRoom(room);
-      const queue = queueForMe(room);
-      s.setQuestions(queue);
-      s.setOptions(optionsFor(queue[room.current]));
+      const myId = useGameStore.getState().playerId;
+      const isAttacker = room.turn === myId;
+      if (isAttacker) {
+        const queue = queueForMe(room);
+        s.setQuestions(queue);
+        s.setOptions(optionsFor(queue[0]));
+      } else {
+        s.setQuestions([]);
+        s.setOptions([]);
+      }
       s.resetStreak();
       s.setScreen('game');
     };
 
-    const onAnswered = (payload: { room: Room; correct: boolean; correctOption: string; explanation: string }) => {
+    const onAnswered = (payload: {
+      room: Room;
+      correct: boolean;
+      correctOption: string;
+      explanation: string;
+      option: string;
+      question: Question;
+    }) => {
       applyRoom(payload.room);
       const current = useGameStore.getState();
-      current.registerResult(current.selected === payload.correctOption);
-      s.reveal();
+      current.setQuestions([payload.question]);
+      current.setOptions(optionsFor(payload.question));
+      current.select(payload.option);
+      current.registerResult(payload.correct);
+      current.reveal();
     };
 
     const onQuestionSelected = (payload: { room: Room; question: Question }) => {
@@ -64,10 +81,16 @@ export function useRoomEvents(onError: (message: string | null) => void) {
 
     const onNext = (room: Room) => {
       applyRoom(room);
+      const myId = useGameStore.getState().playerId;
+      if (room.turn !== myId) {
+        s.setQuestions([]);
+        s.setOptions([]);
+        return;
+      }
       const queue = queueForMe(room);
       s.setQuestions(queue);
-      if (queue[room.current]) {
-        s.setOptions(optionsFor(queue[room.current]));
+      if (queue[0]) {
+        s.setOptions(optionsFor(queue[0]));
       }
     };
 

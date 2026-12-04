@@ -23,6 +23,7 @@ export function useBattleView() {
   const playerHp = me?.hp ?? MAX_HP;
   const enemyHp = isMulti ? opponent?.hp ?? MAX_HP : battleEnemyHp;
 
+  const isAttacker = isMulti ? room?.turn === myId : true;
   const correct = revealed && selected === question?.correct;
   const playerState: SpriteState = !revealed ? 'espera' : correct ? 'ataque' : 'herido';
   const enemyState: SpriteState = !revealed ? 'espera' : correct ? 'herido' : 'ataque';
@@ -30,6 +31,6 @@ export function useBattleView() {
   return {
     state, question, isMulti, myId, me, opponent,
     enemyAvatar, backgroundIndex, playerHp, enemyHp,
-    correct, playerState, enemyState
+    correct, playerState, enemyState, isAttacker
   };
 }

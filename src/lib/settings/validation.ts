@@ -12,6 +12,10 @@ function isVolume(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
 }
 
+function isOpacity(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
+}
+
 export function isSettings(value: unknown): value is Settings {
   if (!value || typeof value !== 'object') return false;
   const s = value as Record<string, unknown>;
@@ -24,6 +28,7 @@ export function isSettings(value: unknown): value is Settings {
     isSize(s.hudTextSize) &&
     isSize(s.statusTextSize) &&
     isSize(s.generalTextSize) &&
+    isOpacity(s.backgroundOpacity) &&
     fonts.includes(s.font as string) &&
     typeof s.animations === 'boolean' &&
     typeof s.soundEnabled === 'boolean' &&

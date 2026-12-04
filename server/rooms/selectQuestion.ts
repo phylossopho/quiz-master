@@ -1,5 +1,6 @@
 import type { Room } from '../../src/types/room';
 import type { Question } from '../../src/types/question';
+import { ATTACK_CHOICES_PER_TURN } from '../../src/lib/combat';
 import { rooms } from './roomStore';
 
 export interface SelectQuestionResult {
@@ -15,7 +16,8 @@ export function selectQuestion(code: string, playerId: string, questionIndex: nu
   if (room.phase !== 'select') throw new Error('No estás en fase de selección');
 
   const queue = room.queues[playerId];
-  if (!queue || questionIndex < 0 || questionIndex >= queue.length) {
+  const offerSize = Math.min(ATTACK_CHOICES_PER_TURN, queue?.length ?? 0);
+  if (!queue || questionIndex < 0 || questionIndex >= offerSize) {
     throw new Error('Pregunta no válida');
   }
 
@@ -24,8 +26,8 @@ export function selectQuestion(code: string, playerId: string, questionIndex: nu
   room.phase = 'answer';
   room.answered = false;
 
-  // Remove the question from the queue
-  queue.splice(questionIndex, 1);
+  // Consume this four-question offer; unchosen options return on a later draw.
+  queue.splice(0, offerSize);
 
   return { room, question };
 }

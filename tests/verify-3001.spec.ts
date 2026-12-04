@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
 
 test('verificar servidor puerto 3001 (como cmd)', async ({ page }) => {
   await page.goto('http://localhost:3001');

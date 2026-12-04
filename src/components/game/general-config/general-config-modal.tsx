@@ -6,14 +6,16 @@ import { TextTab } from './tabs/text-tab';
 import { SoundsTab } from './tabs/sounds-tab';
 import { AnimationsTab } from './tabs/animations-tab';
 import { NavigationTab } from './tabs/navigation-tab';
+import { DataTab } from './tabs/data-tab';
 
-type TabId = 'theme' | 'text' | 'sounds' | 'animations' | 'navigation';
+type TabId = 'theme' | 'text' | 'sounds' | 'animations' | 'navigation' | 'data';
 
 const TABS: Array<{ id: TabId; label: string }> = [
   { id: 'theme', label: 'Tema' },
   { id: 'text', label: 'Texto' },
   { id: 'sounds', label: 'Sonidos' },
   { id: 'animations', label: 'Animaciones' },
+  { id: 'data', label: 'Datos' },
   { id: 'navigation', label: 'Navegación' }
 ];
 
@@ -47,6 +49,7 @@ export function GeneralConfigModal({ open, onClose }: Props) {
         {tab === 'sounds' && <SoundsTab />}
         {tab === 'animations' && <AnimationsTab />}
         {tab === 'navigation' && <NavigationTab />}
+        {tab === 'data' && <DataTab />}
       </div>
     </Modal>
   );

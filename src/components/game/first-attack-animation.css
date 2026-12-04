@@ -1,0 +1,74 @@
+.first-attack-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgb(5 9 18 / 82%);
+  backdrop-filter: blur(8px);
+}
+
+.first-attack-card {
+  width: min(100%, 38rem);
+  padding: clamp(2rem, 7vw, 4rem) 1.5rem;
+  border: 2px solid rgb(129 140 248 / 75%);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, #101827, #1e1b4b 58%, #111827);
+  box-shadow: 0 0 3rem rgb(99 102 241 / 35%), inset 0 0 2rem rgb(129 140 248 / 10%);
+  color: #f8fafc;
+  text-align: center;
+}
+
+.first-attack-eyebrow {
+  margin: 0 0 1.25rem;
+  color: #c7d2fe;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.first-attack-caption {
+  margin: 0 0 0.5rem;
+  color: #a5b4fc;
+  font-size: 1rem;
+}
+
+.first-attack-name {
+  overflow-wrap: anywhere;
+  color: #fff;
+  font-size: clamp(2.25rem, 9vw, 4.5rem);
+  font-weight: 950;
+  line-height: 1.05;
+  text-shadow: 0 0 1.4rem rgb(129 140 248 / 85%);
+  animation: first-attack-shuffle 160ms steps(2, end) infinite;
+}
+
+.first-attack-card--result .first-attack-name {
+  color: #fde68a;
+  animation: first-attack-reveal 240ms ease-out both;
+}
+
+.first-attack-announcement {
+  margin: 1rem 0 0;
+  color: #e0e7ff;
+  font-weight: 700;
+}
+
+@keyframes first-attack-shuffle {
+  0% { transform: translateY(-2px); opacity: 0.8; }
+  100% { transform: translateY(2px); opacity: 1; }
+}
+
+@keyframes first-attack-reveal {
+  from { transform: scale(0.86); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first-attack-name,
+  .first-attack-card--result .first-attack-name {
+    animation: none;
+  }
+}

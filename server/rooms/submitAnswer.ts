@@ -7,6 +7,8 @@ export interface AnswerResult {
   correct: boolean;
   correctOption: string;
   explanation: string;
+  option: string;
+  question: NonNullable<Room['selectedQuestion']>;
   knockedOut: boolean;
 }
 
@@ -49,6 +51,8 @@ export function submitAnswer(code: string, playerId: string, option: string): An
     correct,
     correctOption: question.correct,
     explanation: question.explanation,
+    option,
+    question,
     knockedOut
   };
 }
