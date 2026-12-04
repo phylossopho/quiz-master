@@ -1,5 +1,8 @@
 import type { Server, Socket } from 'socket.io';
 import type { ClassId } from '../../src/types/player';
+import type { Room } from '../../src/types/room';
+import type { Question } from '../../src/types/question';
+import { optionsFor } from '../../src/lib/format';
 import { createRoom } from '../rooms/createRoom';
 import { joinRoom } from '../rooms/joinRoom';
 import { leaveRoom } from '../rooms/leaveRoom';
@@ -31,6 +34,47 @@ interface SelectTestPayload {
   test: unknown;
 }
 
+function roomSnapshot(room: Room) {
+  return {
+    code: room.code,
+    hostId: room.hostId,
+    players: room.players,
+    current: room.current,
+    status: room.status,
+    backgroundIndex: room.backgroundIndex,
+    finishedBy: room.finishedBy,
+    turn: room.turn,
+    phase: room.phase,
+    selectedQuestion: null,
+    answered: room.answered
+  };
+}
+
+function questionPreview(question: Question): Question {
+  return {
+    ...question,
+    correct: '',
+    distractors: ['', '', ''],
+    explanation: ''
+  };
+}
+
+function lobbySnapshot(room: Room): Room {
+  return {
+    ...room,
+    assignments: Object.fromEntries(
+      Object.entries(room.assignments).map(([playerId, test]) => [playerId, { ...test, questions: [], drafts: undefined, warnings: undefined }])
+    ),
+    queues: {},
+    questions: [],
+    selectedQuestion: null
+  };
+}
+
+function emitLobbyUpdate(io: Server, code: string, room: Room): void {
+  emitToRoom(io, code, 'room:update', lobbySnapshot(room));
+}
+
 function fail(socket: Socket, error: unknown): void {
   const message = error instanceof Error ? error.message : 'Error desconocido';
   socket.emit('room:error', { message });
@@ -45,8 +89,8 @@ export function registerSocketHandlers(io: Server): void {
         const room = createRoom(socket.id, payload.name, payload.avatar);
         socket.data.roomCode = room.code;
         socket.join(room.code);
-        socket.emit('room:created', { room, playerId: socket.id });
-        emitToRoom(io, room.code, 'room:update', room);
+        socket.emit('room:created', { room: lobbySnapshot(room), playerId: socket.id });
+        emitLobbyUpdate(io, room.code, room);
       } catch (error) {
         fail(socket, error);
       }
@@ -57,8 +101,8 @@ export function registerSocketHandlers(io: Server): void {
         const room = joinRoom(payload.code, socket.id, payload.name, payload.avatar);
         socket.data.roomCode = room.code;
         socket.join(room.code);
-        socket.emit('room:joined', { room, playerId: socket.id });
-        emitToRoom(io, room.code, 'room:update', room);
+        socket.emit('room:joined', { room: lobbySnapshot(room), playerId: socket.id });
+        emitLobbyUpdate(io, room.code, room);
       } catch (error) {
         fail(socket, error);
       }
@@ -69,7 +113,7 @@ export function registerSocketHandlers(io: Server): void {
         const code = socket.data.roomCode as string;
         selectTest(code, socket.id, payload.test);
         const room = rooms.get(code);
-        if (room) emitToRoom(io, code, 'room:update', room);
+        if (room) emitLobbyUpdate(io, code, room);
         socket.emit('room:testSelected', { ok: true });
       } catch (error) {
         fail(socket, error);
@@ -80,7 +124,18 @@ export function registerSocketHandlers(io: Server): void {
       try {
         const code = socket.data.roomCode as string;
         const room = startGame(code, socket.id, payload?.questionCount);
-        emitToRoom(io, code, 'room:started', room);
+        for (const player of room.players) {
+          const opponentId = room.players.find((candidate) => candidate.id !== player.id)?.id;
+          const opponentQuestions = opponentId ? room.assignments[opponentId]?.questions ?? [] : [];
+          io.to(player.id).emit('room:started', {
+            room: roomSnapshot(room),
+            questions: (room.queues[player.id] ?? []).map(questionPreview),
+            preloadedQuestions: opponentQuestions.map((question) => ({
+              question: questionPreview(question),
+              options: optionsFor(question)
+            }))
+          });
+        }
       } catch (error) {
         fail(socket, error);
       }
@@ -90,22 +145,16 @@ export function registerSocketHandlers(io: Server): void {
       try {
         const code = socket.data.roomCode as string;
         const result = submitAnswer(code, socket.id, payload.option);
-        if (result.knockedOut) {
-          emitToRoom(io, code, 'room:finished', result.room);
-        } else {
-          // Notify the attacker that the defender answered
-          const room = result.room;
-          emitToRoom(io, code, 'room:answered', {
-            room,
+        const room = result.knockedOut ? result.room : nextRound(code, result.room.turn);
+        for (const player of room.players) {
+          io.to(player.id).emit('room:resolved', {
+            room: roomSnapshot(room),
             correct: result.correct,
-            correctOption: result.correctOption,
-            explanation: result.explanation,
-            option: result.option,
-            question: result.question
+            defenderId: socket.id,
+            questions: room.turn === player.id ? room.queues[player.id] ?? [] : []
           });
-          // Notify everyone of the update
-          emitToRoom(io, code, 'room:update', room);
         }
+        if (result.knockedOut) emitToRoom(io, code, 'room:finished', roomSnapshot(room));
       } catch (error) {
         fail(socket, error);
       }
@@ -115,32 +164,11 @@ export function registerSocketHandlers(io: Server): void {
       try {
         const code = socket.data.roomCode as string;
         const result = selectQuestion(code, socket.id, payload.index);
-        // Notify the defender of the selected question
         const room = result.room;
-        const defender = room.players.find((p) => p.id !== room.turn);
-        if (defender) {
-          io.to(defender.id).emit('room:questionSelected', {
-            room,
-            question: result.question
-          });
-        }
-        // Update everyone
-        emitToRoom(io, code, 'room:update', room);
-      } catch (error) {
-        fail(socket, error);
-      }
-    });
-
-    socket.on('room:next', () => {
-      try {
-        const code = socket.data.roomCode as string;
-        const room = nextRound(code, socket.id);
-        if (room.status === 'finished') {
-          emitToRoom(io, code, 'room:finished', room);
-        } else {
-          emitToRoom(io, code, 'room:next', room);
-          emitToRoom(io, code, 'room:update', room);
-        }
+        emitToRoom(io, code, 'room:questionSelected', {
+          room: roomSnapshot(room),
+          questionId: result.question.id
+        });
       } catch (error) {
         fail(socket, error);
       }
@@ -151,14 +179,14 @@ export function registerSocketHandlers(io: Server): void {
       if (!code) return;
       const room = leaveRoom(code, socket.id);
       socket.leave(code);
-      if (room) emitToRoom(io, code, 'room:update', room);
+      if (room) emitLobbyUpdate(io, code, room);
     });
 
     socket.on('disconnect', () => {
       const code = socket.data.roomCode as string;
       if (!code) return;
       const room = leaveRoom(code, socket.id);
-      if (room) emitToRoom(io, code, 'room:update', room);
+      if (room) emitLobbyUpdate(io, code, room);
     });
   });
 }

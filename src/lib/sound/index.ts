@@ -1,9 +1,13 @@
 /// <reference lib="dom" />
 import type { SoundName } from './types';
-import { loadSoundFile } from './files';
+import { loadSoundFile, preloadSoundFile } from './files';
 import { playSynth } from './synth';
 
 export type { SoundName } from './types';
+
+export function preloadSound(name: SoundName, selected?: string): void {
+  preloadSoundFile(name, selected);
+}
 
 export async function playSound(
   name: SoundName,
@@ -17,6 +21,7 @@ export async function playSound(
   if (file) {
     file.volume = volume;
     try {
+      file.currentTime = 0;
       await file.play();
       return;
     } catch {

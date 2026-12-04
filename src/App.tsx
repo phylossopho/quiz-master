@@ -26,7 +26,7 @@ import { useScreenHistory } from './hooks/useScreenHistory';
 import { useNavigation } from './hooks/useNavigation';
 import { useSwipeBack } from './hooks/useSwipeBack';
 import { ScreenTransition } from './components/game/ScreenTransition';
-import { playSound } from './lib/sound';
+import { playSound, preloadSound } from './lib/sound';
 import { enemyLabel } from './lib/names';
 
 export default function App() {
@@ -39,7 +39,7 @@ export default function App() {
   } = useBattleView();
   const {
     screen, level, avatar, room, playerId, players,
-    questions, index, options, selected, revealed
+    questions, index, options, selected, revealed, combatEffect
   } = state;
   const setScreen = state.setScreen;
 
@@ -142,15 +142,24 @@ export default function App() {
   }, [pendingExit, setScreen]);
 
   useEffect(() => {
+    preloadSound('correct', settings.correctSound);
+  }, [settings.correctSound]);
+
+  useEffect(() => {
     if (!revealed) {
       correctSoundRef.current = false;
       return;
     }
-    if (correct && !correctSoundRef.current) {
+    if (!isMulti && correct && !correctSoundRef.current) {
       correctSoundRef.current = true;
       void playSound('correct', settings.soundEnabled, settings.soundVolume, settings.correctSound);
     }
-  }, [revealed, correct, settings.soundEnabled, settings.soundVolume, settings.correctSound]);
+  }, [revealed, correct, isMulti, settings.soundEnabled, settings.soundVolume, settings.correctSound]);
+
+  useEffect(() => {
+    if (!isMulti || !combatEffect?.correct || combatEffect.defenderId !== playerId) return;
+    void playSound('correct', settings.soundEnabled, settings.soundVolume, settings.correctSound);
+  }, [combatEffect?.nonce, combatEffect?.correct, combatEffect?.defenderId, isMulti, playerId, settings.soundEnabled, settings.soundVolume, settings.correctSound]);
 
   useEffect(() => {
     if (screen !== 'results') {
@@ -238,13 +247,7 @@ export default function App() {
             />
           )}
 
-          {screen === 'game' && !question && (
-            <div className="flex items-center justify-center h-full">
-              <p className="section-subtitle">Esperando ataque del rival…</p>
-            </div>
-          )}
-
-          {screen === 'game' && question && (
+          {screen === 'game' && (question || isMulti) && (
             <GameScreen
               question={question}
               options={options}
@@ -270,6 +273,7 @@ export default function App() {
                attackQuestions={isAttacker ? questions : undefined}
                onSelectAttack={isAttacker ? game.selectQuestionMulti : undefined}
                inputLocked={showFirstTurnAnimation}
+               multiPhase={isMulti ? room?.phase : undefined}
             />
           )}
 

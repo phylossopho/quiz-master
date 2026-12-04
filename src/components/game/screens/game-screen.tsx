@@ -3,6 +3,7 @@ import type { Question } from '../../../types/question';
 import type { ClassId } from '../../../types/player';
 import type { Settings } from '../../../types/settings';
 import type { SpriteState } from '../../../lib/assets';
+import type { RoomPhase } from '../../../types/room';
 import { useAutoAdvance } from '../../../hooks/useAutoAdvance';
 import { useKeyboard } from '../../../hooks/useKeyboard';
 import { LayoutEditor } from '../layout-editor';
@@ -16,7 +17,7 @@ import { ConfigFab } from '../config/config-fab';
 import { ConfigModal } from '../config/config-modal';
 
 interface Props {
-  question: Question;
+  question: Question | null;
   options: string[];
   selected: string | null;
   revealed: boolean;
@@ -40,13 +41,14 @@ interface Props {
   attackQuestions?: any[];
   onSelectAttack?: (index: number) => void;
   inputLocked?: boolean;
+  multiPhase?: RoomPhase;
 }
 
 export function GameScreen({
   question, options, selected, revealed, correct, index, total, settings,
   playerAvatar, enemyAvatar, playerState, enemyState, backgroundIndex,
   playerHp, enemyHp, playerName, enemyName, onAnswer, onNext, onExit,
-  isAttacker, attackQuestions, onSelectAttack, inputLocked = false
+  isAttacker, attackQuestions, onSelectAttack, inputLocked = false, multiPhase
 }: Props) {
   const [configOpen, setConfigOpen] = useState(false);
   const isMulti = typeof isAttacker === 'boolean';
@@ -71,7 +73,7 @@ export function GameScreen({
       onExit();
       return;
     }
-    if (revealed && (key === 'Enter' || key === ' ')) {
+    if (revealed && !isMulti && (key === 'Enter' || key === ' ')) {
       event.preventDefault();
       onNext();
       return;
@@ -111,11 +113,11 @@ export function GameScreen({
           playerName={playerName}
           enemyName={enemyName}
         />
-        {(!isAttacker || revealed) && <QuestionSection question={question} layoutId="question" />}
-        {isAttacker && !revealed && attackQuestions && onSelectAttack && (
+        {question && (!isAttacker || revealed) && <QuestionSection question={question} layoutId="question" />}
+        {isAttacker && !revealed && multiPhase === 'select' && attackQuestions && onSelectAttack && (
           <AttackSelectPanel questions={attackQuestions} onSelect={onSelectAttack} />
         )}
-        {!isAttacker && !revealed && (
+        {!isAttacker && !revealed && question && (
           <div data-lay="answers">
             <AnswersSection
               question={question}
@@ -126,17 +128,20 @@ export function GameScreen({
             />
           </div>
         )}
+        {isMulti && !revealed && (isAttacker ? multiPhase === 'answer' : multiPhase === 'select') && (
+          <div className="section-subtitle" role="status">
+            {isAttacker ? 'Esperando la respuesta del rival…' : 'Esperando la pregunta del rival…'}
+          </div>
+        )}
         {showFeedback && (
           <div data-lay="feedback">
             <FeedbackSection
               revealed={revealed}
               correct={correct}
-              explanation={question.explanation}
+              explanation={question?.explanation ?? ''}
               isLast={!isMulti && index + 1 >= total}
               onNext={onNext}
-              allowContinue={!isMulti || isAttacker}
-              nextLabel={isMulti ? 'Pasar turno' : undefined}
-              waitingText={isMulti && !isAttacker ? 'Esperando el siguiente turno…' : undefined}
+              allowContinue={!isMulti}
             />
           </div>
         )}

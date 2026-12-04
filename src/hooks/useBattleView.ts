@@ -6,7 +6,7 @@ import type { SpriteState } from '../lib/assets';
 export function useBattleView() {
   const state = useGameStore();
   const {
-    mode, room, playerId, players, questions, index, selected, revealed,
+    mode, room, playerId, players, questions, index, selected, revealed, combatEffect,
     enemyAvatar: battleEnemy, enemyHp: battleEnemyHp, backgroundIndex: battleBg
   } = state;
 
@@ -25,8 +25,16 @@ export function useBattleView() {
 
   const isAttacker = isMulti ? room?.turn === myId : true;
   const correct = revealed && selected === question?.correct;
-  const playerState: SpriteState = !revealed ? 'espera' : correct ? 'ataque' : 'herido';
-  const enemyState: SpriteState = !revealed ? 'espera' : correct ? 'herido' : 'ataque';
+  const effectActive = isMulti && combatEffect !== null;
+  const playerAttacks = combatEffect
+    ? (combatEffect.correct ? playerId === combatEffect.defenderId : playerId !== combatEffect.defenderId)
+    : false;
+  const playerState: SpriteState = effectActive
+    ? playerAttacks ? 'ataque' : 'herido'
+    : !revealed ? 'espera' : correct ? 'ataque' : 'herido';
+  const enemyState: SpriteState = effectActive
+    ? playerAttacks ? 'herido' : 'ataque'
+    : !revealed ? 'espera' : correct ? 'herido' : 'ataque';
 
   return {
     state, question, isMulti, myId, me, opponent,

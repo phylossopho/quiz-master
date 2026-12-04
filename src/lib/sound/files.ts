@@ -9,6 +9,7 @@ const modules = import.meta.glob('/sonidos/*.{mp3,wav,ogg}', {
 
 const urls = Object.values(modules);
 const byFilename = new Map<string, string>();
+const audioCache = new Map<string, HTMLAudioElement>();
 for (const [path, url] of Object.entries(modules)) {
   const filename = path.split('/').pop()?.toLowerCase();
   if (filename) byFilename.set(filename, url);
@@ -27,12 +28,7 @@ export function getSoundLabel(src: string): string {
   }
 }
 
-export async function loadSoundFile(
-  name: SoundName,
-  selected?: string
-): Promise<HTMLAudioElement | null> {
-  if (typeof window === 'undefined') return null;
-
+function soundUrl(name: SoundName, selected?: string): string | undefined {
   let src: string | undefined;
   if (name === 'correct') {
     src =
@@ -43,9 +39,28 @@ export async function loadSoundFile(
     src = byFilename.get('victoria.mp3') ?? byFilename.get('victory.mp3');
   }
 
-  if (!src || !urls.includes(src)) return null;
+  return src && urls.includes(src) ? src : undefined;
+}
 
-  const audio = new Audio(src);
-  audio.preload = 'auto';
+function getAudio(src: string): HTMLAudioElement {
+  let audio = audioCache.get(src);
+  if (!audio) {
+    audio = new Audio(src);
+    audio.preload = 'auto';
+    audio.playsInline = true;
+    audioCache.set(src, audio);
+  }
   return audio;
+}
+
+export function preloadSoundFile(name: SoundName, selected?: string): void {
+  if (typeof window === 'undefined') return;
+  const src = soundUrl(name, selected);
+  if (src) getAudio(src).load();
+}
+
+export async function loadSoundFile(name: SoundName, selected?: string): Promise<HTMLAudioElement | null> {
+  if (typeof window === 'undefined') return null;
+  const src = soundUrl(name, selected);
+  return src ? getAudio(src) : null;
 }

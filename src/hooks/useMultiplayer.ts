@@ -18,9 +18,8 @@ export function useMultiplayer(onError: (message: string | null) => void) {
   const startMulti = (questionCount?: number) => socket?.emit('room:start', { questionCount });
   const selectTest = (test: TestSet) => socket?.emit('room:selectTest', { test });
   const answerMulti = (option: string) => socket?.emit('room:answer', { option });
-  const nextMulti = () => socket?.emit('room:next');
   const leaveRoom = () => socket?.emit('room:leave');
   const selectQuestionMulti = (index: number) => socket?.emit('room:selectQuestion', { index });
 
-  return { createRoom, joinRoom, startMulti, selectTest, answerMulti, nextMulti, leaveRoom, selectQuestionMulti };
+  return { createRoom, joinRoom, startMulti, selectTest, answerMulti, leaveRoom, selectQuestionMulti };
 }

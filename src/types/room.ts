@@ -21,3 +21,9 @@ export interface Room {
   selectedQuestion: Question | null;
   answered: boolean;
 }
+
+export type RoomSnapshot = Pick<
+  Room,
+  'code' | 'hostId' | 'players' | 'current' | 'status' | 'backgroundIndex' |
+  'finishedBy' | 'turn' | 'phase' | 'answered'
+> & { selectedQuestion: null };

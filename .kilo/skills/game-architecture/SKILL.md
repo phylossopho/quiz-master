@@ -26,7 +26,7 @@ Las pantallas se seleccionan con el estado screen; no hay router de URL. El fluj
 3. El servidor sortea el primer atacante; el cliente muestra una animación de 2 segundos.
 4. En fase select, el atacante elige una pregunta de una oferta aleatoria de hasta cuatro preguntas de su test.
 5. En fase answer, el otro jugador responde. Si falla, recibe daño; si acierta, contraataca y daña al atacante.
-6. Tras la respuesta se alterna el turno. La partida termina al llegar alguien a 0 HP.
+6. Tras responder, el servidor reproduce el efecto del combate y pasa el turno automaticamente. La partida termina cuando alguien llega a 0 HP.
 
 RoomPhase en src/types/room.ts distingue select y answer. Las reglas del servidor están separadas en server/rooms. La mecánica de combate está diseñada como duelo entre dos jugadores, aunque GAME_MAX_PLAYERS define el máximo de conexiones aceptadas por sala.
 

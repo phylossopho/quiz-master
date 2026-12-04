@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import './first-attack-animation.css';
 
-const SHUFFLE_DURATION_MS = 1500;
-const RESULT_HOLD_MS = 500;
-const SHUFFLE_INTERVAL_MS = 80;
+const SHUFFLE_DURATION_MS = 1000;
+const RESULT_HOLD_MS = 300;
+const SHUFFLE_INTERVAL_MS = 70;
 
 interface Props {
   playerNames: [string, string];

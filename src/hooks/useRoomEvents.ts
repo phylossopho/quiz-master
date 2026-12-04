@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import { useGameStore } from '../store/gameStore';
 import { useSocket } from './useSocket';
 import { optionsFor } from '../lib/format';
-import type { Room } from '../types/room';
+import type { Room, RoomSnapshot } from '../types/room';
 import type { Question } from '../types/question';
+
+const preloadedQuestions = new Map<string, Map<string, { question: Question; options: string[] }>>();
 
 export function useRoomEvents(onError: (message: string | null) => void) {
   const s = useGameStore();
@@ -17,9 +19,13 @@ export function useRoomEvents(onError: (message: string | null) => void) {
       s.setPlayers(room.players);
     };
 
-    const queueForMe = (room: Room) => {
-      const myId = useGameStore.getState().playerId;
-      return (myId && room.queues[myId]) || room.questions;
+    const applyRoomSnapshot = (snapshot: RoomSnapshot) => {
+      const currentRoom = useGameStore.getState().room;
+      if (!currentRoom) return null;
+      const room = { ...currentRoom, ...snapshot };
+      s.setRoom(room);
+      s.setPlayers(room.players);
+      return room;
     };
 
     const onCreated = (payload: { room: Room; playerId: string }) => {
@@ -38,14 +44,30 @@ export function useRoomEvents(onError: (message: string | null) => void) {
 
     const onUpdate = (room: Room) => applyRoom(room);
 
-    const onStarted = (room: Room) => {
+    const onStarted = (payload: {
+      room: RoomSnapshot;
+      questions: Question[];
+      preloadedQuestions: Array<{ question: Question; options: string[] }>;
+    }) => {
+      const previousRoom = useGameStore.getState().room;
+      if (!previousRoom) return;
+      const room: Room = {
+        ...previousRoom,
+        ...payload.room,
+        assignments: {},
+        queues: {},
+        questions: []
+      };
       applyRoom(room);
       const myId = useGameStore.getState().playerId;
+      const cache = new Map<string, { question: Question; options: string[] }>();
+      for (const item of payload.preloadedQuestions) cache.set(item.question.id, item);
+      preloadedQuestions.set(room.code, cache);
+      s.setCombatEffect(null);
       const isAttacker = room.turn === myId;
       if (isAttacker) {
-        const queue = queueForMe(room);
-        s.setQuestions(queue);
-        s.setOptions(optionsFor(queue[0]));
+        s.setQuestions(payload.questions);
+        s.setOptions([]);
       } else {
         s.setQuestions([]);
         s.setOptions([]);
@@ -54,48 +76,52 @@ export function useRoomEvents(onError: (message: string | null) => void) {
       s.setScreen('game');
     };
 
-    const onAnswered = (payload: {
-      room: Room;
+    const onResolved = (payload: {
+      room: RoomSnapshot;
       correct: boolean;
-      correctOption: string;
-      explanation: string;
-      option: string;
-      question: Question;
+      defenderId: string;
+      questions: Question[];
     }) => {
-      applyRoom(payload.room);
+      const room = applyRoomSnapshot(payload.room);
+      if (!room) return;
       const current = useGameStore.getState();
-      current.setQuestions([payload.question]);
-      current.setOptions(optionsFor(payload.question));
-      current.select(payload.option);
       current.registerResult(payload.correct);
-      current.reveal();
+      const nonce = Date.now();
+      current.setCombatEffect({ correct: payload.correct, defenderId: payload.defenderId, nonce });
+      if (room.status === 'playing' && room.turn === current.playerId) {
+        current.setQuestions(payload.questions);
+        current.setOptions([]);
+      } else {
+        current.setQuestions([]);
+        current.setOptions([]);
+      }
+      window.setTimeout(() => {
+        if (useGameStore.getState().combatEffect?.nonce === nonce) {
+          useGameStore.getState().setCombatEffect(null);
+        }
+      }, 320);
     };
 
-    const onQuestionSelected = (payload: { room: Room; question: Question }) => {
-      applyRoom(payload.room);
-      const q = payload.question;
-      s.setQuestions([q]);
-      s.setOptions(optionsFor(q));
-      s.resetStreak();
-    };
-
-    const onNext = (room: Room) => {
-      applyRoom(room);
+    const onQuestionSelected = (payload: { room: RoomSnapshot; questionId: string }) => {
+      const room = applyRoomSnapshot(payload.room);
+      if (!room) return;
       const myId = useGameStore.getState().playerId;
-      if (room.turn !== myId) {
+      if (room.turn === myId) {
         s.setQuestions([]);
         s.setOptions([]);
         return;
       }
-      const queue = queueForMe(room);
-      s.setQuestions(queue);
-      if (queue[0]) {
-        s.setOptions(optionsFor(queue[0]));
-      }
+      const cached = preloadedQuestions.get(room.code)?.get(payload.questionId);
+      const question = cached?.question;
+      if (!question) return;
+      s.setRoom({ ...room, selectedQuestion: question });
+      s.setQuestions([question]);
+      s.setOptions(cached?.options ?? optionsFor(question));
+      s.resetStreak();
     };
 
-    const onFinished = (room: Room) => {
-      applyRoom(room);
+    const onFinished = (room: RoomSnapshot) => {
+      applyRoomSnapshot(room);
       s.setScreen('results');
     };
 
@@ -105,9 +131,8 @@ export function useRoomEvents(onError: (message: string | null) => void) {
     socket.on('room:joined', onJoined);
     socket.on('room:update', onUpdate);
     socket.on('room:started', onStarted);
-    socket.on('room:answered', onAnswered);
+    socket.on('room:resolved', onResolved);
     socket.on('room:questionSelected', onQuestionSelected);
-    socket.on('room:next', onNext);
     socket.on('room:finished', onFinished);
     socket.on('room:error', onErrorEvent);
 
@@ -116,9 +141,8 @@ export function useRoomEvents(onError: (message: string | null) => void) {
       socket.off('room:joined', onJoined);
       socket.off('room:update', onUpdate);
       socket.off('room:started', onStarted);
-      socket.off('room:answered', onAnswered);
+      socket.off('room:resolved', onResolved);
       socket.off('room:questionSelected', onQuestionSelected);
-      socket.off('room:next', onNext);
       socket.off('room:finished', onFinished);
       socket.off('room:error', onErrorEvent);
     };

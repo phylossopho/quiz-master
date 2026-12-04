@@ -9,7 +9,6 @@ interface Params {
 
 export function useNextAction({ game, isMulti }: Params) {
   return () => {
-    if (isMulti) game.nextMulti();
-    else game.next();
+    if (!isMulti) game.next();
   };
 }

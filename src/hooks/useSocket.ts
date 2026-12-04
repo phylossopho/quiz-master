@@ -7,7 +7,13 @@ export function useSocket() {
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
-    if (!shared) shared = io({ autoConnect: true });
+    if (!shared) {
+      shared = io({
+        autoConnect: true,
+        transports: ['websocket', 'polling'],
+        tryAllTransports: true
+      });
+    }
     const socket = shared;
     const onConnect = () => setConnected(true);
     const onDisconnect = () => setConnected(false);
